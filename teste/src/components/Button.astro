@@ -20,10 +20,11 @@ const letters = [...label];
 <a
   href={href}
   class:list={['btn', `btn--${variant}`, `btn--${tone}`, cls]}
+  aria-label={label}
   data-magnetic="0.25"
-  {...external ? { target: '_blank', rel: 'noopener' } : {}}
+  {...external ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
 >
-  <span class="btn__label" aria-label={label}>
+  <span class="btn__label" aria-hidden="true">
     {letters.map((l, i) => (
       <span class="btn__char" style={`--i:${i}`} aria-hidden="true">{l === ' ' ? ' ' : l}</span>
     ))}

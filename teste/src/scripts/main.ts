@@ -23,12 +23,17 @@ if (!reduce) {
 
 /* ---------- Side menu ---------- */
 const menu = $('.menu')!;
-const menuBtn = $('[data-menu-toggle]')!;
+const menuBtn = $<HTMLButtonElement>('[data-menu-toggle]')!;
+const menuLinks = $$<HTMLAnchorElement>('.menu__panel a');
 let menuOpen = false;
 
 const menuTl = gsap
-  .timeline({ paused: true })
-  .set(menu, { visibility: 'visible' })
+  .timeline({
+    paused: true,
+    onReverseComplete: () => {
+      if (!menuOpen) menu.style.visibility = '';
+    },
+  })
   .to('.menu__overlay', { opacity: 1, duration: 0.6, ease: 'power2.out' }, 0)
   .fromTo('.menu__layer', { xPercent: 101 }, { xPercent: 0, duration: 0.9, ease: 'expo.inOut', stagger: 0.09 }, 0)
   .fromTo(
@@ -43,36 +48,56 @@ function openMenu() {
   menuOpen = true;
   document.documentElement.classList.add('menu-open');
   menuBtn.setAttribute('aria-expanded', 'true');
+  menuBtn.setAttribute('aria-label', menuBtn.dataset.closeLabel!);
   menu.removeAttribute('inert');
+  menu.style.visibility = 'visible';
   lenis?.stop();
-  menuTl.timeScale(1).play();
+  if (reduce) menuTl.progress(1).pause();
+  else menuTl.timeScale(1.6).play();
 }
-function closeMenu() {
+function closeMenu(restoreFocus = true) {
   if (!menuOpen) return;
+  if (restoreFocus) menuBtn.focus({ preventScroll: true });
   menuOpen = false;
   document.documentElement.classList.remove('menu-open');
   menuBtn.setAttribute('aria-expanded', 'false');
+  menuBtn.setAttribute('aria-label', menuBtn.dataset.openLabel!);
   menu.setAttribute('inert', '');
   lenis?.start();
-  menuTl.timeScale(1.7).reverse();
+  if (reduce) {
+    menuTl.progress(0).pause();
+    menu.style.visibility = '';
+  } else menuTl.timeScale(2).reverse();
 }
 menuBtn.addEventListener('click', () => (menuOpen ? closeMenu() : openMenu()));
-$$('[data-menu-close]').forEach((el) => el.addEventListener('click', closeMenu));
-addEventListener('keydown', (e) => e.key === 'Escape' && closeMenu());
+$$('[data-menu-close]').forEach((el) => el.addEventListener('click', () => closeMenu()));
+addEventListener('keydown', (event) => {
+  if (!menuOpen) return;
+  if (event.key === 'Escape') closeMenu();
+  if (event.key !== 'Tab') return;
+
+  const controls = [menuBtn, ...menuLinks];
+  const active = controls.findIndex((control) => control === document.activeElement);
+  const step = event.shiftKey ? -1 : 1;
+  const next = (active === -1 ? 0 : (active + step + controls.length) % controls.length);
+  event.preventDefault();
+  controls[next]?.focus();
+});
 
 /* ---------- Anchor links ---------- */
 $$<HTMLAnchorElement>('a[href^="#"]').forEach((a) =>
   a.addEventListener('click', (e) => {
-    if (a.classList.contains('skip-link')) return;
+    if (a.classList.contains('skip-link') || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
     const id = a.getAttribute('href')!;
     const target = id.length > 1 ? $(id) : null;
     if (!target) return;
     e.preventDefault();
-    const wasOpen = menuOpen;
-    closeMenu();
-    const go = () =>
-      lenis ? lenis.scrollTo(target, { duration: 1.6 }) : target.scrollIntoView({ behavior: 'smooth' });
-    wasOpen ? setTimeout(go, 450) : go();
+    closeMenu(false);
+    if (location.hash !== id) history.pushState(null, '', id);
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    if (lenis) lenis.scrollTo(target, { duration: .85 });
+    else target.scrollIntoView();
   }),
 );
 
@@ -148,26 +173,11 @@ if (fine && !reduce) {
     cursor.classList.toggle('is-label', !!lbl);
     if (lbl) label.textContent = lbl.dataset.cursor!;
     cursor.classList.toggle('is-link', !lbl && !!t.closest('a, button'));
-    cursor.classList.toggle('is-dark', !!t.closest('.process, .cta, .footer, .menu__panel, .marquee'));
+    cursor.classList.toggle('is-dark', !!t.closest('.process, .cta, .footer, .menu__panel'));
   });
   document.addEventListener('mouseleave', () => cursor.classList.remove('is-visible'));
 
 }
-
-/* ---------- Marquee reativo à velocidade do scroll ---------- */
-$$('.marquee').forEach((m) => {
-  const track = $('.marquee__track', m)!;
-  let x = 0;
-  let dir = -1;
-  const wrap = gsap.utils.wrap(-50, 0);
-  gsap.ticker.add((_t, dt) => {
-    const v = lenis?.velocity ?? 0;
-    if (Math.abs(v) > 0.5) dir = v > 0 ? -1 : 1;
-    const speed = reduce ? 0 : 0.012 + Math.min(Math.abs(v) * 0.006, 0.25);
-    x = wrap(x + speed * dir * (dt / 16.67));
-    gsap.set(track, { xPercent: x });
-  });
-});
 
 /* ---------- Animações de entrada / scroll ---------- */
 function scrollAnimations() {
@@ -199,21 +209,6 @@ function scrollAnimations() {
     });
   });
 
-  // Marquee entra com leve parallax
-  gsap.fromTo('.marquee', { xPercent: 4 }, {
-    xPercent: -4,
-    ease: 'none',
-    scrollTrigger: { trigger: '.marquee', start: 'top bottom', end: 'bottom top', scrub: true },
-  });
-
-  // Hero sai com parallax
-  gsap.to('.hero__inner', {
-    yPercent: -12,
-    opacity: 0.25,
-    ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-  });
-
   // A linha acompanha a leitura do processo sem prender o scroll.
   gsap.to('.process__bar span', {
     scaleX: 1,
@@ -238,47 +233,7 @@ function scrollAnimations() {
   });
 }
 
-/* ---------- Preloader + intro do hero ---------- */
-function preloader(): Promise<void> {
-  const pl = $('.preloader');
-  let introSeen = false;
-  try { introSeen = sessionStorage.getItem('nexiu-intro-seen') === '1'; } catch { /* storage may be unavailable */ }
-  if (!pl || reduce || introSeen) {
-    pl?.remove();
-    return Promise.resolve();
-  }
-  lenis?.stop();
-  scrollTo(0, 0);
-  return new Promise((resolve) => {
-    gsap
-      .timeline({
-        onComplete: () => {
-          pl.remove();
-          lenis?.start();
-          try { sessionStorage.setItem('nexiu-intro-seen', '1'); } catch { /* storage may be unavailable */ }
-          resolve();
-        },
-      })
-      .from('.preloader__logo .logo', { yPercent: 110, duration: 0.4, ease: 'expo.out' })
-      .to('.preloader__logo .logo', { yPercent: -110, opacity: 0, duration: 0.25, ease: 'power3.in' }, '+=0.12')
-      .to('.preloader__layer--dark', { yPercent: -100, duration: 0.62, ease: 'expo.inOut' }, '-=0.08')
-      .to('.preloader__layer--red', { yPercent: -100, duration: 0.62, ease: 'expo.inOut' }, '-=0.54');
-  });
-}
-
-function heroIntro() {
-  if (reduce) return;
-  const split = SplitText.create('.hero__line', { type: 'chars', mask: 'chars' });
-  gsap
-    .timeline()
-    .from(split.chars, { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.025 })
-    .from('.hero [data-fade]', { y: 30, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.1 }, 0.35)
-    .from('.header', { yPercent: -100, opacity: 0, duration: 1, ease: 'expo.out', clearProps: 'transform,opacity' }, 0.2);
-}
-
-document.fonts.ready.then(async () => {
-  await preloader();
-  heroIntro();
+document.fonts.ready.then(() => {
   scrollAnimations();
   ScrollTrigger.refresh();
 });

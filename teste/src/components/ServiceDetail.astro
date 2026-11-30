@@ -34,7 +34,7 @@ const year = new Date().getFullYear();
   <header class="detail-header">
     <div class="container detail-header__inner">
       <a href={home} aria-label={copy.home}><Logo /></a>
-      <nav aria-label={detailCopy.nav}><a href={`${home}#servicos`}>{copy.nav[1].label}</a><a href={`${home}#processo`}>{copy.nav[3].label}</a></nav>
+      <nav class="detail-header__nav" aria-label={detailCopy.nav}><a href={`${home}#servicos`}>{copy.nav[1].label}</a><a href={`${home}#processo`}>{copy.nav[3].label}</a></nav>
       <div class="detail-header__actions">
         <LanguageSwitch language={language} links={languageLinks} />
         <Button href={WHATSAPP_URL} label={copy.contact} tone="outline" variant="roll" external />

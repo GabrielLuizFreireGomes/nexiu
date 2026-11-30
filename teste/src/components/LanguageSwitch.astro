@@ -7,9 +7,22 @@ interface Props {
 }
 
 const { language, links } = Astro.props;
-const other = language === 'en' ? 'pt-BR' : 'en';
+const choices = [
+  { code: 'pt-BR', short: 'PT', name: 'Português' },
+  { code: 'en', short: 'EN', name: 'English' },
+] as const;
 ---
 
-<a class="language-switch" href={links[other]} lang={other} hreflang={other}>
-  {other === 'en' ? 'English' : 'Português'}
-</a>
+<nav class="language-switch" aria-label={language === 'en' ? 'Language' : 'Idioma'}>
+  {choices.map(({ code, short, name }) => (
+    code === language ? (
+      <span class="language-switch__option" lang={code} aria-current="page">
+        <span aria-hidden="true">{short}</span><span class="language-switch__name">{name}</span>
+      </span>
+    ) : (
+      <a class="language-switch__option" href={links[code]} lang={code} hreflang={code} title={name}>
+        <span aria-hidden="true">{short}</span><span class="language-switch__name">{name}</span>
+      </a>
+    )
+  ))}
+</nav>
