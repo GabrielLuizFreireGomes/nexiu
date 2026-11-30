@@ -1,0 +1,13 @@
+---
+interface Props { scene: 'hero' | 'menu' | 'process' }
+const { scene } = Astro.props;
+const strands = scene === 'hero' ? [0, 1, 2, 3] : [0, 1, 2];
+---
+
+<div class:list={['holiday-lights', `holiday-lights--${scene}`]} aria-hidden="true">
+  {strands.map((strand) => (
+    <span class="holiday-lights__strand" style={`--strand:${strand}`}>
+      <i></i><i></i><i></i><i></i><i></i>
+    </span>
+  ))}
+</div>

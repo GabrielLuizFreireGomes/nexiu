@@ -3,6 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import Button from '../components/Button.astro';
 import Logo from '../components/Logo.astro';
 import HolidayIntro from './HolidayIntro.astro';
+import HolidayLights from './HolidayLights.astro';
+import HolidaySnow from './HolidaySnow.astro';
 import LanguageSwitch from './LanguageSwitch.astro';
 import '../styles/home.css';
 import { homeCopy } from '../data/home-copy';
@@ -55,9 +57,13 @@ const year = new Date().getFullYear();
     <div class="menu__overlay" data-menu-close></div>
     <div class="menu__layer menu__layer--red"></div>
     <div class="menu__layer menu__layer--ink"></div>
-    <nav class="menu__layer menu__panel" aria-label={copy.mainNav}>
+    <nav class:list={['menu__layer', 'menu__panel', { 'menu__panel--holiday': holiday }]} aria-label={copy.mainNav}>
+      {holiday && <HolidaySnow scene="menu" />}
       <div class="menu__top menu__fade">
-        <Logo class="menu__logo" />
+        <div class="menu__brand">
+          <Logo class="menu__logo" />
+          {holiday && <span class="holiday-hat" aria-hidden="true"><i></i></span>}
+        </div>
       </div>
       <ul class="menu__list">
         {nav.map((item, i) => (
@@ -72,6 +78,7 @@ const year = new Date().getFullYear();
         ))}
       </ul>
       <div class="menu__bottom">
+        {holiday && <HolidayLights scene="menu" />}
         <div class="menu__fade">
           <span class="menu__small">{copy.direct}</span>
           <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="menu__contact">+55 12 99781-6761</a>
@@ -92,15 +99,7 @@ const year = new Date().getFullYear();
           <span>{copy.hero[1]}</span>
         </h1>
         <div class="home-hero__bottom">
-          {holiday && (
-            <div class="holiday-lights" aria-hidden="true">
-              {[0, 1, 2, 3].map((strand) => (
-                <span class="holiday-lights__strand" style={`--strand:${strand}`}>
-                  <i></i><i></i><i></i><i></i><i></i>
-                </span>
-              ))}
-            </div>
-          )}
+          {holiday && <HolidayLights scene="hero" />}
           <div>
             <p class="home-hero__lead">{copy.lead}</p>
             <div class="home-hero__actions">
@@ -183,6 +182,7 @@ const year = new Date().getFullYear();
       <div class="process__pin">
         <div class="container process__head">
           <h2 class="title" data-split>{copy.processTitle}</h2>
+          {holiday && <HolidayLights scene="process" />}
         </div>
         <div class="process__track">
           {steps.map((s, i) => (
@@ -219,17 +219,18 @@ const year = new Date().getFullYear();
     </section>
 
     <!-- CTA -->
-    <section class="cta" id="contato">
+    <section class:list={['cta', { 'cta--holiday': holiday }]} id="contato">
+      {holiday && <HolidaySnow scene="contact" />}
       <div class="container">
-        <p class="cta__kicker" data-reveal>{copy.ctaKicker}</p>
+        <p class="cta__kicker" data-reveal>{holiday ? copy.holiday.availability : copy.ctaKicker}</p>
         <h2 class="cta__title">
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="cta__link" data-cursor="WhatsApp">
+          <a href={quoteUrl} target="_blank" rel="noopener" class="cta__link" data-cursor="WhatsApp">
             <span class="cta__line" data-split>{copy.cta[0]}</span>
             <span class="cta__line red" data-split>{copy.cta[1]}</span>
           </a>
         </h2>
         <div class="cta__actions" data-reveal>
-          <Button href={WHATSAPP_URL} label={copy.ctaButton} tone="red" icon="whatsapp" external />
+          <Button href={quoteUrl} label={copy.ctaButton} tone="red" icon="whatsapp" external />
           <span class="cta__hint">{copy.ctaHint}</span>
         </div>
       </div>
