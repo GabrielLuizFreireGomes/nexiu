@@ -27,7 +27,6 @@ export const homeCopy = {
     quote: 'Pedir orçamento', seeWork: 'Ver projetos', servicesTitle: 'O que podemos criar para você.',
     quoteNote: 'Você fala direto com o Gabriel, que desenvolve o projeto.',
     holiday: {
-      title: 'Edição de Natal',
       availability: 'Pode chamar nas festas.',
       note: 'Fale com o Gabriel pelo WhatsApp e combine quando começar.',
       message: 'Oi, Gabriel! Vi a edição de Natal da NexIU e queria conversar sobre um projeto para minha empresa.',
@@ -70,7 +69,6 @@ export const homeCopy = {
     quote: 'Request a quote', seeWork: 'See our work', servicesTitle: 'What we can build for you.',
     quoteNote: 'Speak directly with Gabriel, the developer behind NexIU.',
     holiday: {
-      title: 'Christmas edition',
       availability: 'Reach us over the holidays.',
       note: 'Message Gabriel on WhatsApp to discuss your project and find a start date.',
       message: 'Hi Gabriel! I saw the NexIU Christmas edition and would like to discuss a project for my business.',

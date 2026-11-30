@@ -7,20 +7,6 @@
   background: #f8f1e9;
 }
 
-.home-hero__edition {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: clamp(18px, 2.3vw, 28px);
-  color: var(--red-dark);
-  font-size: .8rem;
-  font-weight: 800;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-}
-
-.home-hero__edition span { font-size: 1.1rem; line-height: 1; }
-
 .home-hero__title {
   font-size: clamp(3.2rem, var(--hero-viewport-size, 8.15vw), 7.875rem);
   line-height: .91;

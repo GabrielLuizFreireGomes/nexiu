@@ -85,7 +85,6 @@ const year = new Date().getFullYear();
     <!-- Hero -->
     <section class:list={['home-hero', { 'home-hero--holiday': holiday }]} id="inicio" aria-labelledby="home-title">
       <div class="container">
-        {holiday && <p class="home-hero__edition"><span aria-hidden="true">✦</span> {copy.holiday.title}</p>}
         <h1 class="home-hero__title" id="home-title">
           <span>{copy.hero[0]}{' '}</span>
           <span>{copy.hero[1]}</span>
