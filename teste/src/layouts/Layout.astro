@@ -1,23 +1,36 @@
 ---
 import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
+import type { Language, LanguageLinks } from '../data/language';
 
 interface Props {
   title?: string;
   description?: string;
   serviceName?: string;
+  language?: Language;
+  languageLinks?: LanguageLinks;
 }
 
+const { language = 'pt-BR', languageLinks } = Astro.props;
+const english = language === 'en';
 const {
-  title = 'NexIU | Criação de sites, landing pages e automações',
-  description = 'Criação de sites, landing pages, automações e sistemas sob medida para empresas no Brasil. Na NexIU, você fala diretamente com quem planeja e desenvolve.',
+  title = english ? 'NexIU | Custom websites, landing pages and automation' : 'NexIU | Criação de sites, landing pages e automações',
+  description = english
+    ? 'Websites, landing pages, and workflow automation for service businesses. Work directly with Gabriel, from the initial quote to launch.'
+    : 'Criação de sites, landing pages, automações e sistemas sob medida para empresas no Brasil. Na NexIU, você fala diretamente com quem planeja e desenvolve.',
   serviceName,
 } = Astro.props;
 
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
-const socialImage = Astro.site ? new URL('/social-card.png', Astro.site).toString() : undefined;
+const socialImage = Astro.site ? new URL(english ? '/social-card-en.png' : '/social-card.png', Astro.site).toString() : undefined;
 const logoImage = Astro.site ? new URL('/logo-mark-512.png', Astro.site).toString() : undefined;
-const isHome = Astro.url.pathname === '/';
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/en/';
+const socialAlt = english ? 'NexIU — custom websites, landing pages, and automation' : 'NexIU — sites, landing pages e automações sob medida';
+const alternateLinks = Astro.site && languageLinks ? [
+  { language: 'pt-BR', href: new URL(languageLinks['pt-BR'], Astro.site).href },
+  { language: 'en', href: new URL(languageLinks.en, Astro.site).href },
+  { language: 'x-default', href: new URL(languageLinks['pt-BR'], Astro.site).href },
+] : [];
 const structuredData = Astro.site ? {
   '@context': 'https://schema.org',
   '@graph': [
@@ -26,7 +39,7 @@ const structuredData = Astro.site ? {
       '@id': `${Astro.site.href}#website`,
       name: 'NexIU',
       url: Astro.site.href,
-      inLanguage: 'pt-BR',
+      inLanguage: ['pt-BR', 'en'],
       publisher: { '@id': `${Astro.site.href}#organization` },
     }, {
       '@type': 'Organization',
@@ -34,12 +47,12 @@ const structuredData = Astro.site ? {
       name: 'NexIU',
       url: Astro.site.href,
       logo: logoImage,
-      description: 'Criação de sites, landing pages, automações e sistemas sob medida para empresas.',
+      description: english ? 'Custom websites, landing pages, and workflow automation for businesses.' : 'Criação de sites, landing pages, automações e sistemas sob medida para empresas.',
       contactPoint: {
         '@type': 'ContactPoint',
         telephone: '+55-12-99781-6761',
         contactType: 'sales',
-        availableLanguage: 'Portuguese',
+        availableLanguage: ['Portuguese', 'English'],
       },
     }] : []),
     ...(serviceName && canonical ? [{
@@ -48,11 +61,11 @@ const structuredData = Astro.site ? {
       description,
       url: canonical,
       provider: { '@id': `${Astro.site.href}#organization` },
-      areaServed: { '@type': 'Country', name: 'Brasil' },
+      ...(!english ? { areaServed: { '@type': 'Country', name: 'Brasil' } } : {}),
     }, {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'NexIU', item: Astro.site.href },
+        { '@type': 'ListItem', position: 1, name: 'NexIU', item: new URL(english ? '/en/' : '/', Astro.site).href },
         { '@type': 'ListItem', position: 2, name: serviceName, item: canonical },
       ],
     }] : []),
@@ -61,7 +74,7 @@ const structuredData = Astro.site ? {
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={language}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -70,26 +83,28 @@ const structuredData = Astro.site ? {
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta name="theme-color" content="#f7f6f2" />
     {canonical && <link rel="canonical" href={canonical} />}
+    {alternateLinks.map(({ language, href }) => <link rel="alternate" hreflang={language} href={href} />)}
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content={english ? 'en_US' : 'pt_BR'} />
+    {languageLinks && <meta property="og:locale:alternate" content={english ? 'pt_BR' : 'en_US'} />}
     <meta property="og:site_name" content="NexIU" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
     {socialImage && <meta property="og:image" content={socialImage} />}
     {socialImage && <meta property="og:image:type" content="image/png" />}
-    {socialImage && <meta property="og:image:alt" content="NexIU — sites, landing pages e automações sob medida" />}
+    {socialImage && <meta property="og:image:alt" content={socialAlt} />}
     {socialImage && <meta property="og:image:width" content="1200" />}
     {socialImage && <meta property="og:image:height" content="630" />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     {socialImage && <meta name="twitter:image" content={socialImage} />}
-    {socialImage && <meta name="twitter:image:alt" content="NexIU — sites, landing pages e automações sob medida" />}
+    {socialImage && <meta name="twitter:image:alt" content={socialAlt} />}
     {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>

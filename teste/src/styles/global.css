@@ -39,6 +39,9 @@ html.lenis body {
 .lenis.lenis-stopped {
   overflow: hidden;
 }
+html {
+  overflow-x: clip;
+}
 body {
   background: var(--bg);
   color: var(--ink);
@@ -466,6 +469,28 @@ html:not(.js) .preloader {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: .55rem;
+  font-size: .75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.language-switch:hover,
+.language-switch:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.detail-header__actions {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
 }
 .header__cta {
   height: 48px;
@@ -1441,6 +1466,12 @@ html:not(.js) .preloader {
 }
 @media (prefers-reduced-motion: reduce) {
   .detail-hero h1 { animation: none; }
+}
+
+@media (max-width: 360px) {
+  .detail-header .logo { width: 96px; }
+  .detail-header .language-switch { padding-inline: .35rem; }
+  .detail-header__inner { gap: 8px; }
 }
 
 /* Published work: the pages themselves are the visual proof. */

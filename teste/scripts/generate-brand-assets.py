@@ -37,13 +37,20 @@ brand = ImageFont.truetype(font_path, 142)
 headline = ImageFont.truetype(font_path, 50)
 small = ImageFont.truetype(regular_path, 22)
 
-draw.text((76, 67), "NEXIU  /  DIGITAL SOB MEDIDA", fill=RED, font=label)
 draw.text((72, 154), "Nex", fill=INK, font=brand, stroke_width=0)
 nex_width = draw.textlength("Nex", font=brand)
 draw.text((72 + nex_width - 3, 154), "IU", fill=RED, font=brand)
-draw.text((76, 374), "Sites, landing pages e", fill=INK, font=headline)
-draw.text((76, 434), "automações sob medida.", fill=INK, font=headline)
-draw.text((76, 552), "nexiu.dev", fill="#62615e", font=small)
 card.paste(mark(190), (935, 355))
 draw.rectangle((76, 598, 1125, 604), fill=RED)
-card.save(ROOT / "social-card.png", optimize=True)
+
+for filename, eyebrow, lines, url in [
+    ("social-card.png", "NEXIU  /  DIGITAL SOB MEDIDA", ("Sites, landing pages e", "automações sob medida."), "nexiu.dev"),
+    ("social-card-en.png", "NEXIU  /  CUSTOM DEVELOPMENT", ("Websites, landing pages", "and workflow automation."), "nexiu.dev/en"),
+]:
+    localized_card = card.copy()
+    localized_draw = ImageDraw.Draw(localized_card)
+    localized_draw.text((76, 67), eyebrow, fill=RED, font=label)
+    for index, line in enumerate(lines):
+        localized_draw.text((76, 374 + index * 60), line, fill=INK, font=headline)
+    localized_draw.text((76, 552), url, fill="#62615e", font=small)
+    localized_card.save(ROOT / filename, optimize=True)

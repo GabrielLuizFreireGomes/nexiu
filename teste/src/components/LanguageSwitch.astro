@@ -1,0 +1,15 @@
+---
+import type { Language, LanguageLinks } from '../data/language';
+
+interface Props {
+  language: Language;
+  links: LanguageLinks;
+}
+
+const { language, links } = Astro.props;
+const other = language === 'en' ? 'pt-BR' : 'en';
+---
+
+<a class="language-switch" href={links[other]} lang={other} hreflang={other}>
+  {other === 'en' ? 'English' : 'Português'}
+</a>

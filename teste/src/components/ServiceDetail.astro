@@ -1,0 +1,104 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Logo from '../components/Logo.astro';
+import Button from '../components/Button.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
+import { WHATSAPP_NUMBER } from '../data/site';
+import { homeCopy } from '../data/home-copy';
+import { homeLinks, type Language, type LanguageLinks } from '../data/language';
+import type { ServicePage } from '../data/service-pages';
+
+interface Props {
+  page: ServicePage;
+  language: Language;
+  languageLinks: LanguageLinks;
+}
+
+const { page, language, languageLinks } = Astro.props;
+const copy = homeCopy[language];
+const home = homeLinks[language];
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(copy.serviceMessage(page.eyebrow))}`;
+const detailCopy = {
+  'pt-BR': { nav: 'Navegação principal', back: 'Voltar aos serviços', includes: 'O que entregamos',
+    relatedAria: 'Outros serviços', relatedKicker: 'Continue explorando', related: 'Outras soluções',
+    contact: 'Seu projeto pode começar agora.', footer: 'Sites e automações feitos à mão para empresas em todo o Brasil.' },
+  en: { nav: 'Main navigation', back: 'Back to services', includes: 'What’s included',
+    relatedAria: 'Other services', relatedKicker: 'Explore more', related: 'Other services',
+    contact: 'Have a project in mind?', footer: 'Websites and automation for service businesses.' },
+}[language];
+const year = new Date().getFullYear();
+---
+
+<Layout title={page.title} description={page.description} serviceName={page.eyebrow} language={language} languageLinks={languageLinks}>
+  <a class="skip-link" href="#conteudo">{copy.skip}</a>
+  <header class="detail-header">
+    <div class="container detail-header__inner">
+      <a href={home} aria-label={copy.home}><Logo /></a>
+      <nav aria-label={detailCopy.nav}><a href={`${home}#servicos`}>{copy.nav[1].label}</a><a href={`${home}#processo`}>{copy.nav[3].label}</a></nav>
+      <div class="detail-header__actions">
+        <LanguageSwitch language={language} links={languageLinks} />
+        <Button href={WHATSAPP_URL} label={copy.contact} tone="outline" variant="roll" external />
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="detail-hero">
+      <div class="container">
+        <a href={`${home}#servicos`} class="detail-back">← {detailCopy.back}</a>
+        <span class="kicker">NexIU / {page.eyebrow}</span>
+        <h1>{page.heading}</h1>
+        <div class="detail-hero__bottom">
+          <p>{page.lead}</p>
+          <Button href={WHATSAPP_URL} label={copy.quote} tone="red" external />
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-content section" aria-labelledby="detail-title">
+      <div class="container detail-content__grid">
+        <div>
+          <span class="kicker">{detailCopy.includes}</span>
+          <h2 id="detail-title">{page.sectionTitle}</h2>
+        </div>
+        <div class="detail-content__body">
+          {page.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          <ul class="detail-points">
+            {page.points.map((point, index) => <li><span>0{index + 1}</span>{point}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <nav class="detail-related section" aria-label={detailCopy.relatedAria}>
+      <div class="container">
+        <span class="kicker">{detailCopy.relatedKicker}</span>
+        <h2>{detailCopy.related}</h2>
+        <div class="detail-related__list">
+          {copy.services.filter((service) => service.href !== `${home}${page.slug}/`).map((service) => (
+            <a href={service.href}><span>{service.title}</span><span aria-hidden="true">↗</span></a>
+          ))}
+        </div>
+      </div>
+    </nav>
+
+    <section class="cta cta--detail" aria-labelledby="contact-title">
+      <div class="container">
+        <p class="cta__kicker">{detailCopy.contact}</p>
+        <h2 id="contact-title" class="cta__title">{copy.cta[0]} <span class="red">{copy.cta[1]}.</span></h2>
+        <div class="cta__actions">
+          <Button href={WHATSAPP_URL} label={copy.ctaButton} tone="red" icon="whatsapp" external />
+          <span class="cta__hint">{copy.ctaHint}</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="detail-footer">
+    <div class="container detail-footer__inner">
+      <a href={home} aria-label={copy.home}><Logo /></a>
+      <p>{detailCopy.footer}</p>
+      <span>© {year} NexIU</span>
+    </div>
+  </footer>
+</Layout>

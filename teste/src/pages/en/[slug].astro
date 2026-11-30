@@ -1,0 +1,23 @@
+---
+import ServiceDetail from '../../components/ServiceDetail.astro';
+import { englishServicePages } from '../../data/service-pages';
+import { englishServiceSlugs } from '../../data/language';
+
+export function getStaticPaths() {
+  return Object.entries(englishServiceSlugs).map(([portugueseSlug, englishSlug]) => {
+    const page = englishServicePages.find((service) => service.slug === englishSlug);
+    if (!page) throw new Error(`Missing English service page for ${englishSlug}`);
+    return {
+      params: { slug: englishSlug },
+      props: {
+        page,
+        languageLinks: { 'pt-BR': `/${portugueseSlug}/`, en: `/en/${englishSlug}/` },
+      },
+    };
+  });
+}
+
+const { page, languageLinks } = Astro.props;
+---
+
+<ServiceDetail page={page} language="en" languageLinks={languageLinks} />

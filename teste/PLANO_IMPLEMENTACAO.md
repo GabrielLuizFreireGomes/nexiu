@@ -56,3 +56,10 @@
 - Adicionado card ZeroOne Developers, identificado como projeto próprio de tecnologia, com captura real da primeira tela e link para o domínio publicado. Introdução do portfólio ajustada para incluir tecnologia.
 - Rodapé da ZeroOne recebe link visível Desenvolvido pela NexIU para https://nexiu.dev/. Sem promessa de ganho de posição; sem alteração dos contatos da ZeroOne.
 - Validar ambos os builds, lint da ZeroOne, imagens, navegação e apresentação móvel/desktop. Publicar em releases separadas, preservando as versões anteriores.
+
+## Versão em inglês — 18/11/2026
+
+- Manter o português nas URLs atuais e adicionar `/en/` com a home e as quatro páginas de serviço. A troca de idioma leva à página equivalente. Portfólio com descrições traduzidas e links para os projetos existentes.
+- Usar mensagens em inglês nos botões do WhatsApp da versão internacional, com o mesmo número comercial aprovado. Manter preços de prospecção fora do site.
+- Validar as duas versões, o sitemap, os links recíprocos de idioma e a navegação em telas estreitas. Publicar em release própria da NexIU com reversão por troca de symlink.
+- Publicado em `/var/www/nexiu/releases/20261118-bilingual`. Release anterior `20261118-zerone-portfolio` preservada. Navegação local verificada em desktop e emulação móvel. As dez páginas públicas, as URLs canônicas, os links recíprocos, o número dos botões, o sitemap e o card em inglês responderam após a publicação.
