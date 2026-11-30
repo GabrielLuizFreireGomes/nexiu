@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Button from '../components/Button.astro';
 import Logo from '../components/Logo.astro';
+import HolidayIntro from './HolidayIntro.astro';
 import LanguageSwitch from './LanguageSwitch.astro';
 import '../styles/home.css';
 import { homeCopy } from '../data/home-copy';
@@ -24,6 +25,7 @@ const year = new Date().getFullYear();
 
 <Layout language={language} languageLinks={homeLinks}>
   <a class="skip-link" href="#conteudo">{copy.skip}</a>
+  {holiday && <HolidayIntro />}
   <!-- Cursor -->
   <div class="cursor" aria-hidden="true">
     <div class="cursor__ring"><span class="cursor__label"></span></div>
@@ -90,6 +92,15 @@ const year = new Date().getFullYear();
           <span>{copy.hero[1]}</span>
         </h1>
         <div class="home-hero__bottom">
+          {holiday && (
+            <div class="holiday-lights" aria-hidden="true">
+              {[0, 1, 2, 3].map((strand) => (
+                <span class="holiday-lights__strand" style={`--strand:${strand}`}>
+                  <i></i><i></i><i></i><i></i><i></i>
+                </span>
+              ))}
+            </div>
+          )}
           <div>
             <p class="home-hero__lead">{copy.lead}</p>
             <div class="home-hero__actions">

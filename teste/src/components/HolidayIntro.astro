@@ -1,0 +1,27 @@
+---
+import Logo from './Logo.astro';
+
+const snowLayers = [
+  { depth: 'far', positions: [[5, 9], [18, 38], [30, 4], [46, -3], [57, 26], [72, 17], [84, 45], [96, 1]] },
+  { depth: 'mid', positions: [[13, 24], [25, 53], [37, 7], [63, -9], [76, 36], [89, 15]] },
+  { depth: 'near', positions: [[7, 49], [21, -8], [69, 4], [91, 31]] },
+];
+const axes = [0, 60, 120];
+---
+
+<div class="holiday-intro" aria-hidden="true">
+  <div class="holiday-intro__snow">
+    {snowLayers.map(({ depth, positions }) => positions.map(([x, y], index) => (
+      <span
+        class:list={['holiday-flake', `holiday-flake--${depth}`]}
+        style={`--snow-x:${x}%;--snow-y:${y}%;--snow-direction:${index % 2 === 0 ? 1 : -1};`}
+      >
+        {axes.map((angle) => <i style={`--snow-axis:${angle}deg`}></i>)}
+      </span>
+    )))}
+  </div>
+  <div class="holiday-intro__brand">
+    <Logo />
+    <span class="holiday-hat"><i></i></span>
+  </div>
+</div>
