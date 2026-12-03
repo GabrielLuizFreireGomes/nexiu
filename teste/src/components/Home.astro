@@ -2,26 +2,25 @@
 import Layout from '../layouts/Layout.astro';
 import Button from '../components/Button.astro';
 import Logo from '../components/Logo.astro';
+import ProjectShowcase from './ProjectShowcase.astro';
 import HolidayIntro from './HolidayIntro.astro';
 import HolidayLights from './HolidayLights.astro';
 import HolidaySnow from './HolidaySnow.astro';
 import LanguageSwitch from './LanguageSwitch.astro';
 import '../styles/home.css';
 import { homeCopy } from '../data/home-copy';
-import { homeLinks, type Language } from '../data/language';
+import { azulLinks, homeLinks, type Language } from '../data/language';
 import { WHATSAPP_NUMBER } from '../data/site';
 
 interface Props { language: Language }
 
 const { language } = Astro.props;
 const copy = homeCopy[language];
-const { nav, services, portfolio, steps, faq } = copy;
+const { nav, services, steps, faq } = copy;
 const whatsapp = (message: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 const WHATSAPP_URL = whatsapp(copy.message);
 const holiday = import.meta.env.NEXIU_HOLIDAY_CAMPAIGN !== 'off';
 const quoteUrl = holiday ? whatsapp(copy.holiday.message) : WHATSAPP_URL;
-const featuredProject = portfolio.find((project) => project.url === 'https://bruni.nexiu.dev/') ?? portfolio[0]!;
-const projects = [featuredProject, ...portfolio.filter((project) => project !== featuredProject)];
 const year = new Date().getFullYear();
 ---
 
@@ -94,19 +93,19 @@ const year = new Date().getFullYear();
     <!-- Hero -->
     <section class:list={['home-hero', { 'home-hero--holiday': holiday }]} id="inicio" aria-labelledby="home-title">
       <div class="container">
-        <h1 class="home-hero__title" id="home-title">
-          <span>{copy.hero[0]}{' '}</span>
-          <span>{copy.hero[1]}</span>
-        </h1>
-        <div class="home-hero__bottom">
-          {holiday && <HolidayLights scene="hero" />}
-          <div>
+        <p class="studio-location"><i aria-hidden="true"></i>{copy.location}</p>
+        <div class="studio-opening">
+          <h1 class="home-hero__title" id="home-title"><span>{copy.hero[0]}{' '}</span><span>{copy.hero[1]}</span></h1>
+          <div class="studio-intro">
             <p class="home-hero__lead">{copy.lead}</p>
             <div class="home-hero__actions">
               <Button href={quoteUrl} label={copy.quote} tone="red" icon="whatsapp" external />
               <a class="home-hero__work link-line" href="#portfolio">{copy.seeWork} <span aria-hidden="true">↘</span></a>
             </div>
           </div>
+        </div>
+        <div class="studio-signoff">
+          {holiday && <HolidayLights scene="hero" />}
           {holiday ? (
             <p class="home-hero__availability">
               <strong>{copy.holiday.availability}</strong>
@@ -126,24 +125,14 @@ const year = new Date().getFullYear();
           <h2 class="title" id="portfolio-title">{copy.portfolioTitle}</h2>
           <p>{copy.portfolioIntro}</p>
         </div>
-        <div class="portfolio__grid">
-          {projects.map((project, i) => (
-            <article class:list={['portfolio__item', { 'portfolio__item--featured': i === 0 }]}>
-              <a class="portfolio__card" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={copy.projectAria(project.name)}>
-                <div class="portfolio__preview">
-                  <img src={project.image} alt="" width="960" height="633" loading="lazy" decoding="async" />
-                  <span class="portfolio__open" aria-hidden="true">↗</span>
-                </div>
-                <div class="portfolio__details">
-                  <span class="portfolio__index">{project.category}</span>
-                  <h3>{project.name}</h3>
-                  <p>{project.description}</p>
-                  <span class="portfolio__link">{copy.visit} <span aria-hidden="true">↗</span></span>
-                </div>
-              </a>
-            </article>
-          ))}
-        </div>
+        <ProjectShowcase language={language} />
+        <a class="studio-study" href={azulLinks[language]}>
+          <img src="/oficina-azul/gelidium-mobile.webp" width="600" height="700" loading="lazy" alt="" />
+          <div><small>{language === 'en' ? 'Independent design study' : 'Estudo autoral · ateliê fictício'}</small>
+            <h3>Oficina Azul</h3>
+            <p>{language === 'en' ? 'Explore a botanical print on a digital light table.' : 'Revele uma prancha botânica na mesa de luz digital.'}</p></div>
+          <span aria-hidden="true">↗</span>
+        </a>
         <div class="portfolio__next">
           <p>{copy.portfolioPrompt}</p>
           <Button href={quoteUrl} label={copy.quote} tone="red" icon="whatsapp" external />

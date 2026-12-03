@@ -7,6 +7,8 @@ interface Props {
   title?: string;
   description?: string;
   serviceName?: string;
+  previewImage?: string;
+  previewAlt?: string;
   language?: Language;
   languageLinks?: LanguageLinks;
 }
@@ -14,18 +16,19 @@ interface Props {
 const { language = 'pt-BR', languageLinks } = Astro.props;
 const english = language === 'en';
 const {
-  title = english ? 'NexIU | Custom websites, landing pages and automation' : 'NexIU | Criação de sites, landing pages e automações',
+  title = english ? 'Web design for service businesses in Brazil | NexIU' : 'Sites para prestadores de serviços em São José dos Campos | NexIU',
   description = english
     ? 'Websites, landing pages, and workflow automation for service businesses. Work directly with Gabriel, from the initial quote to launch.'
-    : 'Criação de sites, landing pages, automações e sistemas sob medida para empresas no Brasil. Na NexIU, você fala diretamente com quem planeja e desenvolve.',
+    : 'Conheça os sites da Bruni e do salão Daniela Moraes. Converse com Gabriel, em São José dos Campos, sobre um site para apresentar seu trabalho e receber orçamentos.',
   serviceName,
 } = Astro.props;
 
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
-const socialImage = Astro.site ? new URL(english ? '/social-card-en.png' : '/social-card.png', Astro.site).toString() : undefined;
+const previewPath = Astro.props.previewImage ?? (english ? '/social-card-en.png' : '/social-card.png');
+const socialImage = Astro.site ? new URL(previewPath, Astro.site).href : undefined;
 const logoImage = Astro.site ? new URL('/logo-mark-512.png', Astro.site).toString() : undefined;
 const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/en/';
-const socialAlt = english ? 'NexIU — custom websites, landing pages, and automation' : 'NexIU — sites, landing pages e automações sob medida';
+const socialAlt = Astro.props.previewAlt ?? (english ? 'NexIU — websites for service businesses in Brazil' : 'NexIU — sites para prestadores de serviços em São José dos Campos');
 const alternateLinks = Astro.site && languageLinks ? [
   { language: 'pt-BR', href: new URL(languageLinks['pt-BR'], Astro.site).href },
   { language: 'en', href: new URL(languageLinks.en, Astro.site).href },
@@ -34,6 +37,14 @@ const alternateLinks = Astro.site && languageLinks ? [
 const structuredData = Astro.site ? {
   '@context': 'https://schema.org',
   '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': canonical,
+      name: title,
+      description,
+      inLanguage: language,
+      isPartOf: { '@id': `${Astro.site.href}#website` },
+    },
     ...(isHome ? [{
       '@type': 'WebSite',
       '@id': `${Astro.site.href}#website`,
@@ -47,6 +58,7 @@ const structuredData = Astro.site ? {
       name: 'NexIU',
       url: Astro.site.href,
       logo: logoImage,
+      areaServed: { '@type': 'City', name: 'São José dos Campos', containedInPlace: { '@type': 'Country', name: 'Brasil' } },
       description: english ? 'Custom websites, landing pages, and workflow automation for businesses.' : 'Criação de sites, landing pages, automações e sistemas sob medida para empresas.',
       contactPoint: {
         '@type': 'ContactPoint',
@@ -96,7 +108,7 @@ const structuredData = Astro.site ? {
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
     {socialImage && <meta property="og:image" content={socialImage} />}
-    {socialImage && <meta property="og:image:type" content="image/png" />}
+    {socialImage && <meta property="og:image:type" content={previewPath.endsWith('.jpg') ? 'image/jpeg' : 'image/png'} />}
     {socialImage && <meta property="og:image:alt" content={socialAlt} />}
     {socialImage && <meta property="og:image:width" content="1200" />}
     {socialImage && <meta property="og:image:height" content="630" />}

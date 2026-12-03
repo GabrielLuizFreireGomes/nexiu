@@ -1,0 +1,68 @@
+---
+import { homeCopy } from '../data/home-copy';
+import { bruniLinks, type Language } from '../data/language';
+interface Props { language: Language }
+const { language } = Astro.props;
+const en = language === 'en';
+const copy = homeCopy[language];
+const notes = [
+  { label: 'Bruni', domain: 'bruni.nexiu.dev', tone: '#c9a955',
+    text: en ? 'A driver can choose polishing, interior cleaning, or paint protection. Each service opens WhatsApp with that choice already in the message.' : 'Polimento, higienização ou vitrificação? Cada serviço abre o WhatsApp da Bruni com o assunto já escrito. O motorista escolhe o que precisa antes de chamar.' },
+  { label: 'Daniela Moraes', domain: 'daniela.nexiu.dev', tone: '#d8adae',
+    text: en ? 'Hair, nails, and lashes have their own booking links. Photos help visitors choose a service, and the address is right at the top.' : 'Cabelo, unhas e cílios têm atalhos próprios para pedir horário. As fotos ajudam a escolher o serviço e o endereço aparece já na abertura.' },
+  { label: 'ZeroOne', domain: 'zerone.dev.br', tone: '#9798cb' },
+  { label: 'Elisabete', domain: 'elisabete.nexiu.dev', tone: '#d9bead' },
+  { label: 'PerVoí', domain: 'pervoi.nexiu.dev', tone: '#c5a88b' },
+];
+const items = notes.map(note => ({ ...note, project: copy.portfolio.find(p => new URL(p.url).host === note.domain)! }));
+---
+<fieldset class="showcase">
+  <legend class="visually-hidden">{en ? 'Choose a published project' : 'Escolha um projeto publicado'}</legend>
+  {items.map(({label,domain,tone,text,project}, i) => (
+    <div class="entry" style={`--paper:${tone}`}>
+      <input type="radio" name="project" id={`select-project-${i}`} checked={i === 0} aria-controls={`work-${i}`}/>
+      <label for={`select-project-${i}`}>{label}</label>
+      <article id={`work-${i}`} class="sheet" aria-labelledby={`project-title-${i}`}>
+        <a class="sheet__print" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={copy.projectAria(project.name)}>
+          <div class="sheet__screen">
+            <span class="sheet__url" aria-hidden="true">{domain} ↗</span>
+            <img src={project.image} width="960" height="633" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" alt="" />
+          </div>
+        </a>
+        <div class="sheet__notes">
+          <p class="sheet__category">{project.category}</p>
+          <h3 id={`project-title-${i}`}>{project.name}</h3>
+          <p>{text ?? project.description}</p>
+          <div class="sheet__links">
+            {i === 0 && <a href={bruniLinks[language]}>{en ? 'Inside the build' : 'Como o site foi feito'} →</a>}
+            <a href={project.url} target="_blank" rel="noopener noreferrer">{copy.visit} ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  ))}
+</fieldset>
+<style>
+  .visually-hidden,.entry input { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .showcase { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); min-width:0; padding:0; margin:0; border:0; }
+  .entry { display:contents; }
+  label { grid-row:1; min-height:48px; padding:12px 8px; border-block:1px solid #655f56; color:#e4dfd6; text-align:center; font-size:clamp(.8rem,1.25vw,1rem); font-weight:620; cursor:pointer; }
+  input:checked + label { background:#f4eee4; color:#221f1a; border-color:#f4eee4; }
+  input:focus-visible + label { outline:3px solid #fb9f88; outline-offset:-4px; }
+  .sheet { display:none; grid-column:1 / -1; grid-row:2; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); color:#211e19; background:#f4eee4; }
+  input:checked ~ .sheet { display:grid; }
+  .sheet__print { display:grid; padding:clamp(25px,4.5vw,70px); align-items:center; overflow:hidden; background-color:var(--paper); background-image:repeating-linear-gradient(-45deg,transparent 0 6px,#241e1410 6px 7px); }
+  .sheet__screen { background:#faf7ef; padding:4px; box-shadow:5px 10px 0 #31251924,0 16px 45px #342c2520; transform:rotate(-2deg); transition:transform .35s; }
+  .sheet__print:hover .sheet__screen,.sheet__print:focus-visible .sheet__screen { transform:rotate(0); }
+  .sheet__screen img { width:100%; aspect-ratio:960/633; object-fit:cover; }
+  .sheet__url { display:block; padding:3px 6px 6px; color:#403b32; font:600 .7rem/1.3 ui-monospace,monospace; letter-spacing:.025em; }
+  .sheet__notes { padding:clamp(22px,4vw,64px); align-self:center; }
+  .sheet__category { margin-bottom:14px; font:650 .73rem/1.4 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.09em; }
+  h3 { font-size:clamp(2rem,3.8vw,4.6rem); line-height:.98; letter-spacing:-.055em; }
+  h3 + p { margin-top:18px; max-width:37ch; color:#50483f; }
+  .sheet__links { display:flex; flex-wrap:wrap; gap:0 22px; margin-top:16px; }
+  .sheet__links a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:4px; font-weight:700; }
+  @media(prefers-reduced-motion:no-preference) { input:checked ~ .sheet .sheet__notes { animation:ink-in .32s ease-out; } @keyframes ink-in { from { transform:translateY(6px); opacity:.65; } } }
+  @media(prefers-reduced-motion:reduce) { .sheet__screen,.sheet__print:hover .sheet__screen { transform:none; transition:none; } }
+  @media(max-width:700px) { .sheet { grid-template-columns:1fr; grid-row:3; } .showcase { grid-template-columns:repeat(6,minmax(0,1fr)); } label { grid-column:span 2; } .entry:nth-of-type(n+4) label { grid-row:2; grid-column:span 3; } .sheet__notes { padding:23px; } }
+</style>

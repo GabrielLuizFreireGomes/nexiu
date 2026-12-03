@@ -16,7 +16,7 @@ export const portfolio = [
     name: 'ZeroOne Developers',
     category: 'Projeto próprio · Tecnologia',
     description: 'Site institucional com apresentação de serviços, projetos publicados e contato para um estúdio de desenvolvimento.',
-    image: '/portfolio/zerone-20261118.png',
+    image: '/portfolio/zerone.webp',
     url: 'https://zerone.dev.br/',
   },
   {
@@ -79,6 +79,10 @@ export const steps = [
 ] as const;
 
 export const faq = [
+  {
+    q: 'Vocês atendem em São José dos Campos?',
+    a: 'Sim. O Gabriel está em São José dos Campos e atende também Jacareí e Taubaté. Se quiser mostrar o negócio pessoalmente, combine a visita com ele pelo WhatsApp. Também dá para fazer o projeto a distância.',
+  },
   {
     q: 'Preciso chegar com tudo pronto?',
     a: 'Não. Traga a ideia, uma referência ou o problema. A gente ajuda a definir o que precisa ser criado.',

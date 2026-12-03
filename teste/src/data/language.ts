@@ -7,6 +7,9 @@ export interface LanguageLinks {
 
 export const homeLinks: LanguageLinks = { 'pt-BR': '/', en: '/en/' };
 
+export const bruniLinks: LanguageLinks = { 'pt-BR': '/projetos/bruni/', en: '/en/work/bruni/' };
+export const azulLinks: LanguageLinks = { 'pt-BR': '/estudos/oficina-azul/', en: '/en/studies/oficina-azul/' };
+
 export const englishServiceSlugs = {
   'criacao-de-sites': 'business-websites',
   'landing-pages': 'landing-pages',

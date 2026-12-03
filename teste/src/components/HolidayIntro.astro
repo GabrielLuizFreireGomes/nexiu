@@ -3,6 +3,15 @@ import Logo from './Logo.astro';
 import HolidaySnow from './HolidaySnow.astro';
 ---
 
+<script is:inline>
+  try {
+    if (sessionStorage.getItem('nexiu-holiday-intro')) {
+      document.documentElement.classList.add('holiday-seen');
+    } else {
+      sessionStorage.setItem('nexiu-holiday-intro', '1');
+    }
+  } catch { /* The intro also works when storage is unavailable. */ }
+</script>
 <div class="holiday-intro" aria-hidden="true">
   <HolidaySnow scene="intro" />
   <div class="holiday-intro__brand">

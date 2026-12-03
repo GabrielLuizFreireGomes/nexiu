@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+import { bruniLinks, homeLinks, type Language } from '../data/language';
+import { WHATSAPP_NUMBER } from '../data/site';
+interface Props { language: Language }
+const { language } = Astro.props;
+const en = language === 'en';
+const home = homeLinks[language];
+const title = en ? 'A website for Bruni Auto Detailing in Brazil | NexIU' : 'Site para estética automotiva em SJC: projeto Bruni | NexIU';
+const description = en ? 'Inside the Bruni website. See how detailing services, workshop photos and prefilled WhatsApp messages work together on one page.' : 'Veja como a NexIU organizou polimento, higienização e vitrificação no site da Bruni, em São José dos Campos, com fotos da oficina e mensagens de orçamento por serviço.';
+const message = en ? 'Hi Gabriel, I saw the Bruni project and would like a website for my business.' : 'Oi, Gabriel! Vi o projeto da Bruni e queria conversar sobre um site para a minha empresa.';
+const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+const sections = en ? [
+  ['Choosing a service', 'A visitor may know they want to clean their seats without knowing the name of the treatment. The page groups its three services by paintwork, interior care, and protection, and explains each in plain language.'],
+  ['Seeing the work', 'The workshop’s photos show a polished car, a classic car, and the interior before and after cleaning. They sit beside the services so a visitor can examine the finish before getting in touch.'],
+  ['Asking for a quote', 'The polishing button opens a draft message that already mentions polishing. Interior cleaning and paint protection have their own messages. The driver can edit the draft before sending it to Bruni.'],
+] : [
+  ['Escolher o serviço', 'Quem quer limpar o banco pode desconhecer o nome do tratamento. A página separa pintura, interior e proteção e explica o que muda entre polimento técnico, higienização e vitrificação.'],
+  ['Ver o acabamento', 'Um Honda preto, um clássico verde e um banco antes e depois da higienização mostram trabalhos da Bruni. A galeria dá ao motorista algo concreto para examinar antes de conversar.'],
+  ['Pedir o orçamento', 'O botão de polimento abre uma mensagem que já pede orçamento de polimento. Higienização e vitrificação têm mensagens próprias. O motorista pode editar o texto antes de enviá-lo à Bruni.'],
+];
+---
+<Layout language={language} languageLinks={bruniLinks} title={title} description={description}>
+  <a class="skip-link" href="#conteudo">{en ? 'Skip to content' : 'Pular para o conteúdo'}</a>
+  <header class="detail-header"><div class="container detail-header__inner">
+    <a href={home} aria-label={en ? 'NexIU home' : 'Início da NexIU'}><Logo /></a>
+    <LanguageSwitch language={language} links={bruniLinks} />
+  </div></header>
+  <main id="conteudo">
+    <div class="story-top"><div class="container">
+      <a class="detail-back" href={home+'#portfolio'}>← {en ? 'Published work' : 'Projetos publicados'}</a>
+      <p class="place">Bruni Estética Automotiva · São José dos Campos</p>
+      <h1>{en ? 'From paintwork to a quote.' : 'Do polimento ao orçamento.'}</h1>
+      <p class="intro">{en ? 'How we designed a one-page website around three different reasons to contact a detailing workshop.' : 'Como organizamos o site de uma estética automotiva em torno de três motivos diferentes para chamar a oficina.'}</p>
+    </div></div>
+    <div class="container story-body">
+      <figure><img src="/portfolio/bruni.webp" width="960" height="633" alt={en ? 'Bruni website showing a car being polished and a quote button.' : 'Abertura do site da Bruni com uma foto de polimento e o botão de orçamento.'}/>
+        <figcaption><a href="https://bruni.nexiu.dev/" target="_blank" rel="noopener noreferrer">{en ? 'Visit Bruni’s website' : 'Abrir o site da Bruni'} ↗</a></figcaption>
+      </figure>
+      <div>{sections.map(([heading,body])=><section><h2>{heading}</h2><p>{body}</p></section>)}
+        <Button href={wa} label={en ? 'Talk to Gabriel' : 'Falar com o Gabriel'} tone="red" icon="whatsapp" external />
+      </div>
+    </div>
+  </main>
+  <footer class="detail-footer"><div class="container detail-footer__inner"><a href={home}><Logo /></a><a class="link-line" href={en ? '/en/business-websites/' : '/criacao-de-sites/'}>{en ? 'Business websites' : 'Criação de sites institucionais'} →</a></div></footer>
+</Layout>
+<style>
+  .story-top { background:#f6efe3; padding:clamp(32px,5vw,80px) 0; }
+  .place { margin:32px 0 12px; font:650 .78rem/1.5 ui-monospace,monospace; letter-spacing:.06em; text-transform:uppercase; }
+  h1 { max-width:13ch; font-size:clamp(3rem,8vw,8rem); line-height:.92; letter-spacing:-.065em; }
+  .intro { max-width:52ch; margin-top:22px; font-size:clamp(1.05rem,1.6vw,1.4rem); }
+  .story-body { display:grid; grid-template-columns:1.1fr 1fr; align-items:start; gap:clamp(28px,6vw,84px); padding-block:clamp(32px,5vw,80px); }
+  figure { margin:0; padding:clamp(15px,2vw,34px); background:#cfb16d; } figcaption a { display:inline-flex; min-height:44px; align-items:end; padding-bottom:4px; font-weight:700; text-decoration:underline; }
+  section { margin-bottom:25px; padding-top:15px; border-top:1px solid #b6aea0; } h2 { font-size:clamp(1.45rem,2.4vw,2.2rem); line-height:1.1; margin-bottom:7px; letter-spacing:-.04em; }
+  @media(max-width:720px) { .story-body { grid-template-columns:1fr; } }
+</style>

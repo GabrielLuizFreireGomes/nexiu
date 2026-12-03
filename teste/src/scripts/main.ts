@@ -1,9 +1,5 @@
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText } from 'gsap/SplitText';
-import Lenis from 'lenis';
-
-gsap.registerPlugin(ScrollTrigger, SplitText);
+import type Lenis from 'lenis';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(pointer: fine)').matches;
@@ -14,13 +10,6 @@ const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = docum
 
 /* ---------- Smooth scroll ---------- */
 let lenis: Lenis | null = null;
-if (!reduce) {
-  lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1 });
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis!.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
-}
-
 /* ---------- Side menu ---------- */
 const menu = $('.menu')!;
 const menuBtn = $<HTMLButtonElement>('[data-menu-toggle]')!;
@@ -117,13 +106,6 @@ addEventListener(
   { passive: true },
 );
 
-/* ---------- Barra de progresso ---------- */
-gsap.to('.progress', {
-  scaleX: 1,
-  ease: 'none',
-  scrollTrigger: { start: 0, end: 'max', scrub: 0.3 },
-});
-
 /* ---------- Botões: ponto de entrada do preenchimento ---------- */
 $$('.btn--fill').forEach((b) => {
   const set = (e: MouseEvent) => {
@@ -180,9 +162,24 @@ if (fine && !reduce) {
 }
 
 /* ---------- Animações de entrada / scroll ---------- */
-function scrollAnimations() {
-  if (reduce) {
-    return;
+async function scrollAnimations() {
+  if (reduce) return;
+  const [{ ScrollTrigger }, { SplitText }] = await Promise.all([
+    import('gsap/ScrollTrigger'),
+    import('gsap/SplitText'),
+  ]);
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  gsap.to('.progress', {
+    scaleX: 1, ease: 'none',
+    scrollTrigger: { start: 0, end: 'max', scrub: 0.3 },
+  });
+  if (fine) {
+    const { default: SmoothScroll } = await import('lenis');
+    lenis = new SmoothScroll({ lerp: 0.09, wheelMultiplier: 1 });
+    if (menuOpen) lenis.stop();
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis!.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
   }
 
   // Títulos: linhas sobem por trás de máscara
@@ -231,9 +228,7 @@ function scrollAnimations() {
     ease: 'expo.out',
     scrollTrigger: { trigger: '.footer__word', start: 'top 90%' },
   });
+  ScrollTrigger.refresh();
 }
 
-document.fonts.ready.then(() => {
-  scrollAnimations();
-  ScrollTrigger.refresh();
-});
+document.fonts.ready.then(scrollAnimations);

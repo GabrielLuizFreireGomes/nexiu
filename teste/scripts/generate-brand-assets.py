@@ -44,8 +44,8 @@ card.paste(mark(190), (935, 355))
 draw.rectangle((76, 598, 1125, 604), fill=RED)
 
 for filename, eyebrow, lines, url in [
-    ("social-card.png", "NEXIU  /  DIGITAL SOB MEDIDA", ("Sites, landing pages e", "automações sob medida."), "nexiu.dev"),
-    ("social-card-en.png", "NEXIU  /  CUSTOM DEVELOPMENT", ("Websites, landing pages", "and workflow automation."), "nexiu.dev/en"),
+    ("social-card.png", "SÃO JOSÉ DOS CAMPOS  /  SP", ("Sites para quem", "presta serviços."), "nexiu.dev"),
+    ("social-card-en.png", "SÃO JOSÉ DOS CAMPOS  /  BRAZIL", ("Web design for", "service businesses."), "nexiu.dev/en"),
 ]:
     localized_card = card.copy()
     localized_draw = ImageDraw.Draw(localized_card)

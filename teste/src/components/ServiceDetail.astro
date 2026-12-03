@@ -5,7 +5,7 @@ import Button from '../components/Button.astro';
 import LanguageSwitch from './LanguageSwitch.astro';
 import { WHATSAPP_NUMBER } from '../data/site';
 import { homeCopy } from '../data/home-copy';
-import { homeLinks, type Language, type LanguageLinks } from '../data/language';
+import { bruniLinks, homeLinks, type Language, type LanguageLinks } from '../data/language';
 import type { ServicePage } from '../data/service-pages';
 
 interface Props {
@@ -63,6 +63,8 @@ const year = new Date().getFullYear();
         </div>
         <div class="detail-content__body">
           {page.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          {['criacao-de-sites', 'business-websites', 'landing-pages'].includes(page.slug) &&
+            <p><a class="link-line" href={bruniLinks[language]}>{language === 'en' ? 'Explore the Bruni auto detailing website →' : 'Veja como a Bruni recebe pedidos por serviço →'}</a></p>}
           <ul class="detail-points">
             {page.points.map((point, index) => <li><span>0{index + 1}</span>{point}</li>)}
           </ul>

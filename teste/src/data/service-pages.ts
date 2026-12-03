@@ -15,16 +15,16 @@ export interface ServicePage {
 export const servicePages = [
   {
     slug: 'criacao-de-sites',
-    title: 'Criação de sites institucionais sob medida | NexIU',
+    title: 'Criação de site institucional com orçamento pelo WhatsApp | NexIU',
     description: 'A NexIU desenvolve sites institucionais sob medida para empresas: design próprio, navegação responsiva, conteúdo claro e uma base técnica preparada para SEO.',
     eyebrow: 'Sites institucionais',
-    heading: 'Sites feitos para apresentar bem a sua empresa.',
+    heading: 'Um site institucional para apresentar seus serviços.',
     lead: 'Um site institucional claro ajuda quem chega a entender seu negócio, confiar no que você faz e encontrar o caminho para conversar.',
-    sectionTitle: 'Presença digital com forma e função.',
+    sectionTitle: 'O que seu cliente precisa saber antes de chamar?',
     paragraphs: [
       'Começamos pela sua empresa: serviços, público, dúvidas frequentes e objetivo principal do site. A partir disso, organizamos a informação para que cada página tenha um papel claro e seja simples de navegar no celular e no desktop.',
       'O visual é desenhado para a sua marca. No desenvolvimento, cuidamos da estrutura semântica, da legibilidade, da velocidade e dos metadados que ajudam buscadores a entender o conteúdo.',
-      'Um site bem construído é a base, mas visibilidade orgânica também depende de conteúdo útil, concorrência e reputação do domínio. Por isso, trabalhamos com uma estrutura que pode evoluir junto com o negócio.',
+      'O orçamento depende de quantos serviços precisam de página própria, de quais fotos e textos já existem e de como chega o pedido de contato. Você pode começar a conversa com o endereço do seu site atual ou com uma lista do que mais perguntam no WhatsApp.',
     ],
     points: ['Identidade visual aplicada ao site', 'Navegação responsiva e acessível', 'Estrutura técnica para indexação e SEO'],
   },
