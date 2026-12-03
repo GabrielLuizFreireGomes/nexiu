@@ -95,3 +95,25 @@
 @media(max-width:700px) {.specimen-caption {background:linear-gradient(90deg,#091f34e8,transparent);padding-right:20px}}
 
 .plate-frame {touch-action:pan-y;cursor:ew-resize}.plate-frame img {pointer-events:none;user-select:none}
+/* Contact printing room: safelight, registration glass, then Prussian blue. */
+.azul-head,.azul-foot {background:#191d20;color:#f9eed3}
+.azul-head .language-switch a,.azul-head .language-switch span {color:#f9eed3}
+.azul-head .azul-mark,.azul-foot .azul-mark {color:#ff835b}
+.exposure-stage {background:#091d34}
+.exposure-stage::before {content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 64% 35%,#b43a21,#481910 56%,#1b1413);opacity:var(--open)}
+.print-bed::before {content:'';position:absolute;inset:-3%;border:1px solid #f6e6be70;outline:5px solid #09152459;background:repeating-linear-gradient(90deg,#e5dfc880 0 1px,transparent 1px 14px) top left/100% 5px no-repeat}
+.print-paper {box-shadow:8px 12px 0 #131b2359,16px 20px 40px #0008}
+.specimen-caption h1,.azul-desk h2,.azul-origins h2 {font-family:'Futura Md BT',Jost,sans-serif;font-weight:800;font-style:normal;letter-spacing:-.065em}
+.specimen-caption h1 {font-size:clamp(4rem,8vw,8.8rem);line-height:.89}
+.specimen-caption {bottom:9%;max-width:47%}.specimen-caption p {line-height:1.5}
+.run-exposure {display:inline-flex;align-items:center;min-height:47px;background:#f0e5c9;color:#202226;padding:10px 15px;margin:0 12px 6px 0;font-weight:720}
+.specimen-caption a {background:transparent;color:#fff3d9;text-decoration:underline;text-underline-offset:4px;padding:10px 0;font-size:.88rem}
+.azul-desk {background:#dcd9cb}.desk-view {background:repeating-linear-gradient(90deg,#262a2c 0 3px,#343a3c 3px 5px);border:10px solid #22292c}.azul-plate figcaption{color:#f4ecd8}
+@media(max-width:700px){.specimen-caption {max-width:94%;bottom:4%}.specimen-caption h1 {font-size:clamp(3.35rem,12vw,5.8rem)}.specimen-caption p{margin:10px 0}.print-bed{top:34%}.specimen-caption {background:linear-gradient(90deg,#111b22bb,transparent)}}
+
+@media(prefers-reduced-motion:no-preference) {
+ .frond {opacity:calc(.16 + var(--open)*.8)}
+ .upper {transform-origin:51% 47%}
+ .lower {transform-origin:62% 87%}
+ .print-bed canvas {display:block}
+}
