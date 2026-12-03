@@ -1,0 +1,97 @@
+---
+import OficinaMark from './OficinaMark.astro';
+import { azulLinks } from '../data/language';
+interface Props { en: boolean }
+const { en } = Astro.props;
+const prints = [
+  { key: 'gelidium', name: 'Gelidium rostratum' },
+  { key: 'chorda', name: 'Chorda filum' },
+  { key: 'sphacelaria', name: 'Sphacelaria scoparia' },
+];
+const base = '/oficina-azul/cartazes/';
+---
+<header class="gallery" id="colecao">
+  <div class="bar"><OficinaMark/><nav><a href="#origem">{en?'Original prints':'Os originais'}</a><a href={azulLinks[en?'pt-BR':'en']} lang={en?'pt':'en'}>{en?'PT':'EN'}</a></nav></div>
+  <h1 class="sr">{en?'A Paper Sea — three botanical posters':'Mar de papel — três cartazes botânicos'}</h1>
+  <div class="wall" aria-label={en?'Poster gallery':'Galeria de cartazes'}>
+    <div class="rail" aria-hidden="true"></div>
+    {prints.map((p,i)=><a
+      class="poster" href={base+p.key+'.jpg'} data-side={['center','right','left'][i]}
+      data-key={p.key} data-name={p.name}
+      aria-label={(en?'View poster · ':'Ver cartaz · ')+p.name}>
+      <img src={base+p.key+'.webp'} width="750" height="1000" alt={p.name}
+        fetchpriority={i===0?'high':'auto'}/>
+      <i class="glaze" aria-hidden="true"></i>
+    </a>)}
+  </div>
+  <div class="console">
+    <div class="index" hidden>
+      <button data-step="-1" aria-label={en?'Previous poster':'Cartaz anterior'}>←</button>
+      <span class="count" aria-hidden="true">1 / 3</span>
+      <button data-step="1" aria-label={en?'Next poster':'Próximo cartaz'}>→</button>
+    </div>
+    <div class="label" aria-live="polite"><span>{en?'A Paper Sea':'Mar de papel'}</span><strong>Gelidium rostratum</strong></div>
+    <div class="actions"><a class="examine" href="#mesa">{en?'Examine print':'Examinar prancha'}</a><a class="download" href={base+'gelidium.jpg'} download="Oficina-Azul-Gelidium.jpg">{en?'Download poster':'Baixar cartaz'} <span aria-hidden="true">↓</span></a></div>
+  </div>
+</header>
+<dialog class="enlargement" aria-label={en?'Enlarged poster':'Cartaz ampliado'}>
+  <div class="viewer-head"><span></span><button autofocus>{en?'Close':'Fechar'} ×</button></div>
+  <div class="scroll-sheet"><img alt="" width="1800" height="2400"/></div>
+</dialog>
+<style>
+.gallery{--ink:#21241f;position:relative;isolation:isolate;color:var(--ink);background:#d6cbb6;overflow:hidden}
+.bar{min-height:73px;padding:11px var(--inset);display:flex;align-items:center;justify-content:space-between;background:#e9e3d7;border-bottom:1px solid #807b6d60}
+nav,.actions,.index{display:flex;align-items:center;gap:20px}nav a,.actions a{text-decoration:none;color:inherit}nav a{font-size:14px}nav a:last-child{border:1px solid #686d5a;border-radius:50%;padding:8px}nav a:hover,.examine:hover{text-decoration:underline}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.wall{isolation:isolate;position:relative;overflow:hidden;height:clamp(430px,calc(100svh - 165px),880px);perspective:1400px;touch-action:pan-y;background:radial-gradient(ellipse at 38% 9%,#fcf6db 1%,#e3d4b9 40%,#b0a58e 90%)}
+.wall:after{content:'';position:absolute;z-index:3;pointer-events:none;inset:0;background:linear-gradient(116deg,transparent 8%,#584d3d13 9%,transparent 16%,transparent 78%,#fff8cf19 80%,transparent 94%);mix-blend-mode:multiply}
+.rail{position:absolute;z-index:-1;inset:7% 0 auto;height:3px;background:linear-gradient(#a29c89,#f2e8cc);box-shadow:0 1px 5px #8b816f55}
+.poster{--shift:0%;--twist:-2deg;--scale:1;--dim:1;display:block;position:absolute;top:50%;left:50%;height:86%;aspect-ratio:3/4;transform:translate(-50%,-50%) translateX(var(--shift)) rotate(var(--twist)) scale(var(--scale));transform-origin:50% 24%;filter:brightness(var(--dim));box-shadow:1px 2px 0 #a19781,3px 3px 1px #a29685,8px 13px 13px #493d3a45,20px 29px 32px #4a3c3a38;background:#e8dfca}
+.poster[data-side=center]{z-index:2;cursor:zoom-in}.poster[data-side=left]{--shift:-101%;--twist:-8deg;--scale:.80;--dim:.91}.poster[data-side=right]{--shift:101%;--twist:7deg;--scale:.83;--dim:.94}
+.poster img{width:100%;height:100%;display:block}.glaze{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,#fff9cb19,transparent 30%,transparent 78%,#33262b14)}
+.console{background:#eeece1;display:flex;align-items:center;gap:clamp(20px,3vw,54px);padding:18px var(--inset);min-height:88px;border-top:1px solid #9a9181}.index{gap:10px}.index button,.viewer-head button{font:inherit;color:inherit;background:transparent;border:1px solid #8a8c7d;border-radius:100px;cursor:pointer}.index button{width:39px;height:39px;font:21px Georgia}.index button:hover{color:white;background:#263931}.count,.label>span{font:12px/1.2 ui-monospace,monospace}.label{display:grid;gap:4px}.label strong{font:italic clamp(23px,2.4vw,38px)/1 var(--serif)}.actions{margin-left:auto}.actions a{font-size:14px;font-weight:650}.actions .download{display:inline-flex;align-items:center;gap:14px;border-radius:100px;padding:12px 19px;color:#f8f3db;background:#213a31}.download:hover{background:#355548}
+.enlargement{position:fixed;inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;color:#eee8d7;background:#171c1a;z-index:90}.enlargement::backdrop{background:#171c1a}.viewer-head{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--inset,5vw);border-bottom:1px solid #797e6b}.viewer-head span{font:italic 25px Georgia}.viewer-head button{padding:8px 16px}.scroll-sheet{height:calc(100% - 66px);overflow:auto;overscroll-behavior:contain;text-align:center}.scroll-sheet img{display:inline-block;width:min(100%,1100px);max-width:none;height:auto;vertical-align:top}
+@media(prefers-reduced-motion:no-preference){.poster{transition:transform .85s cubic-bezier(.22,.8,.22,1),filter .65s}.poster[data-side=center]:hover .glaze{background:radial-gradient(ellipse at var(--lx,40%) var(--ly,30%),#fffad127,transparent 55%)}.poster[data-side=center]:hover{--twist:-.6deg}.wall{animation:illuminate 1.15s ease-out}@keyframes illuminate{from{filter:brightness(.84)}}}
+@media(max-width:700px){.bar{min-height:63px;padding:9px 5vw}nav{gap:12px}.wall{height:min(116vw,60svh);min-height:300px}.poster{height:auto;width:min(72vw,36svh);min-width:190px}.poster[data-side=left]{--shift:-88%}.poster[data-side=right]{--shift:88%}.console{display:grid;grid-template-columns:1fr auto;padding:16px 5vw;gap:17px 10px}.index{grid-column:2;grid-row:1;gap:5px}.index button{width:34px;height:34px}.label{grid-row:1;grid-column:1}.actions{grid-column:1/-1;justify-content:space-between;margin:0;border-top:1px solid #b8b6a7;padding-top:12px}.label strong{font-size:26px}.actions .download{padding:10px 14px}}
+</style>
+<script>
+const gallery=document.querySelector<HTMLElement>('.gallery')!;
+const posters=Array.from(gallery.querySelectorAll<HTMLAnchorElement>('.poster'));
+const wall=gallery.querySelector<HTMLElement>('.wall')!;
+const viewer=document.querySelector<HTMLDialogElement>('.enlargement')!;
+const download=gallery.querySelector<HTMLAnchorElement>('.download')!;
+const index=gallery.querySelector<HTMLElement>('.index')!;
+index.hidden=false;
+let current=0;
+function display(next:number){
+  current=(next+posters.length)%posters.length;
+  const active=posters[current];
+  posters.forEach((p,i)=>{p.dataset.side=['center','right','left'][(i-current+posters.length)%posters.length]});
+  gallery.querySelector('.count')!.textContent=(current+1)+' / '+posters.length;
+  gallery.querySelector('.label strong')!.textContent=active.dataset.name!;
+  download.href=active.href;
+  download.download='Oficina-Azul-'+active.dataset.key+'.jpg';
+}
+function enlarge(){
+  const active=posters[current],img=viewer.querySelector('img')!;
+  img.src=active.href;img.alt=active.dataset.name!;
+  viewer.querySelector('.viewer-head span')!.textContent=img.alt;
+  viewer.showModal();viewer.querySelector('.scroll-sheet')!.scrollTop=0;
+}
+viewer.querySelector('button')!.addEventListener('click',()=>viewer.close());
+for(const [i,poster] of posters.entries()){
+  poster.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey)return;event.preventDefault();if(suppressClick)return;if(current===i)enlarge();else display(i)});
+}
+index.addEventListener('click',event=>{const b=(event.target as HTMLElement).closest<HTMLButtonElement>('button[data-step]');if(b)display(current+Number(b.dataset.step))});
+gallery.querySelector('.examine')!.addEventListener('click',()=>{
+ document.querySelector<HTMLInputElement>('.choices input[value="'+posters[current].dataset.key+'"]')?.click();
+});
+let startX=0,startY=0,suppressClick=false;
+wall.addEventListener('pointerdown',e=>{startX=e.clientX;startY=e.clientY;suppressClick=false});
+wall.addEventListener('pointerup',e=>{
+ const dx=e.clientX-startX;
+ if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(e.clientY-startY)*1.5){suppressClick=true;display(current+(dx<0?1:-1));setTimeout(()=>{suppressClick=false},250)}
+});
+wall.addEventListener('dragstart',e=>e.preventDefault());
+wall.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const poster=posters[current],r=poster.getBoundingClientRect();poster.style.setProperty('--lx',100*(e.clientX-r.left)/r.width+'%');poster.style.setProperty('--ly',100*(e.clientY-r.top)/r.height+'%')});
+</script>

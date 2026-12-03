@@ -5,7 +5,7 @@ import '@fontsource/instrument-serif/latin-400-italic.css';
 import Layout from '../layouts/Layout.astro';
 import OficinaMark from './OficinaMark.astro';
 import LightTable from './LightTable.astro';
-import OpticalCover from './OpticalCover.astro';
+import PosterGallery from './PosterGallery.astro';
 import { azulLinks, homeLinks, type Language } from '../data/language';
 import { WHATSAPP_NUMBER } from '../data/site';
 import '../styles/oficina-azul.css';
@@ -21,11 +21,11 @@ const plates = [
 ];
 const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(en ? 'Hi Gabriel! I explored Oficina Azul and would like to discuss a website.' : 'Oi, Gabriel! Vi a Oficina Azul e queria conversar sobre um site.')}`;
 ---
-<Layout language={language} languageLinks={azulLinks} title={title} description={description} previewImage={`/oficina-azul/card-${en ? 'en' : 'pt'}-lente.jpg`} previewAlt={en ? 'Oficina Azul exhibition with an enlarged botanical cyanotype.' : 'Exposição Oficina Azul com um cianótipo botânico ampliado.'}>
+<Layout language={language} languageLinks={azulLinks} title={title} description={description} previewImage={`/oficina-azul/card-${en ? 'en' : 'pt'}-cartazes.jpg`} previewAlt={en ? 'Three botanical posters in the Oficina Azul gallery.' : 'Três cartazes botânicos na galeria da Oficina Azul.'}>
   <a class="skip-link" href="#conteudo">{en ? 'Skip to content' : 'Pular para o conteúdo'}</a>
   <div class="azul">
     <main id="conteudo">
-      <OpticalCover en={en} />
+      <PosterGallery en={en} />
       <LightTable {plates} {en} />
       <section class="exposure" aria-labelledby="specimen-title">
         <div class="exposure-stage">

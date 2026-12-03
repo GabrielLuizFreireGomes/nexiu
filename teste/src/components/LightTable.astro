@@ -6,7 +6,7 @@ const {plates,en}=Astro.props;
 <section id="mesa" class="light-table" aria-labelledby="desk-title">
   <div class="catalogue">
     <h2 id="desk-title">{en?'Light':'Mesa'} <em>{en?'table':'de luz'}</em></h2>
-    <p>{en?'Slide the light across the print to bring out its blue.':'Deslize a luz sobre a prancha para revelar o azul.'}</p>
+    <p class="hint">{en?'Slide the light across the print to bring out its blue.':'Deslize a luz sobre a prancha para revelar o azul.'}</p>
     <fieldset class="choices" hidden>
       <legend class="sr">{en?'Choose a print':'Escolher uma prancha'}</legend>
       {plates.map((p,i)=><label>
@@ -15,6 +15,10 @@ const {plates,en}=Astro.props;
         <span>{p.name}</span><i aria-hidden="true"></i>
       </label>)}
     </fieldset>
+    <div class="modes" hidden role="group" aria-label={en?'Viewing mode':'Modo de observação'}>
+      <button type="button" data-mode="reveal" aria-pressed="true">{en?'Reveal':'Revelar'}</button>
+      <button type="button" data-mode="zoom" aria-pressed="false">{en?'Loupe':'Lupa'} 2×</button>
+    </div>
     <noscript><a href="#origem">{en?'View the originals':'Ver os originais'}</a></noscript>
   </div>
   <div class="lamp">
@@ -24,6 +28,9 @@ const {plates,en}=Astro.props;
         <div class="paper" style={`background-image:url('/oficina-azul/${p.key}.webp')`}></div>
         <i class="beam" aria-hidden="true"><b>‹ ›</b></i>
         <input type="range" min="0" max="100" value="62" aria-label={en?'Blue area of '+p.name:'Área azul de '+p.name}/>
+      </div>
+      <div class="zoom-pad" hidden role="group" tabindex="0" aria-label={en?'Magnifier. Move with the arrow keys.':'Lupa. Use as setas para mover.'}>
+        <div class="glass" style={`background-image:url('/oficina-azul/${p.key}.webp')`}></div>
       </div>
     </figure>)}
   </div>
@@ -35,6 +42,11 @@ const {plates,en}=Astro.props;
 .comparison input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.comparison:has(:focus-visible) .beam b{outline:3px solid #e57835;outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){.print:not([hidden]){animation:contact .46s ease-out}.choices img{transition:transform .3s}.choices label:hover img{transform:rotate(-5deg) scale(1.08)}@keyframes contact{from{transform:translateY(-8px) rotate(-1.5deg);filter:brightness(1.25)}}}
 @media(max-width:700px){.light-table{grid-template-columns:1fr;gap:20px;padding-block:40px}.catalogue p{margin:12px 0 16px}.choices label{padding:7px 10px;min-height:46px}.choices img{height:31px;width:25px}.choices span{font-size:25px}.lamp{padding:20px}.print{width:min(100%,365px)}}
+.modes{display:inline-flex;gap:3px;padding:4px;margin-top:20px;border-radius:40px;background:#d6d4c6}
+.modes button{font:600 14px var(--font),sans-serif;border:0;border-radius:30px;background:transparent;color:#273d35;padding:10px 16px;cursor:pointer}
+.modes button[aria-pressed=true]{background:#254139;color:#fff7df}
+.zoom-pad{position:absolute;inset:0;overflow:hidden;cursor:crosshair;touch-action:pan-y}
+.glass{pointer-events:none;position:absolute;left:var(--lens-x,50%);top:var(--lens-y,50%);transform:translate(-50%,-50%);width:38%;aspect-ratio:1;border-radius:50%;border:3px solid #e2d5b5;outline:2px solid #39423b;background-repeat:no-repeat;box-shadow:0 7px 15px #102b3559,inset 0 0 14px #183d434a}
 </style>
 <script>
 const table=document.querySelector<HTMLElement>('.light-table')!;
@@ -55,4 +67,52 @@ for(const print of prints){
   reveal();
 }
 selectPrint();
+
+const modes=table.querySelector<HTMLElement>('.modes')!;
+const hint=table.querySelector<HTMLElement>('.hint')!;
+const initialHint=hint.textContent;
+const english=document.documentElement.lang.startsWith('en');
+modes.hidden=false;
+
+function positionLens(pad:HTMLElement,x:number,y:number){
+  const lens=pad.querySelector<HTMLElement>('.glass')!;
+  const width=pad.clientWidth,height=pad.clientHeight;
+  if(!width || !height)return;
+  x=Math.min(1,Math.max(0,x));
+  y=Math.min(1,Math.max(0,y));
+  pad.style.setProperty('--lens-x',x*100+'%');
+  pad.style.setProperty('--lens-y',y*100+'%');
+  lens.style.backgroundSize=width*2+'px '+height*2+'px';
+  lens.style.backgroundPosition=(lens.clientWidth/2-x*width*2)+'px '+(lens.clientHeight/2-y*height*2)+'px';
+  pad.dataset.x=String(x);pad.dataset.y=String(y);
+}
+for(const print of prints){
+  const pad=print.querySelector<HTMLElement>('.zoom-pad')!;
+  const sync=()=>positionLens(pad,Number(pad.dataset.x??.5),Number(pad.dataset.y??.5));
+  new ResizeObserver(sync).observe(pad);
+  function point(event:PointerEvent){
+    const rect=pad.getBoundingClientRect();
+    positionLens(pad,(event.clientX-rect.left)/rect.width,(event.clientY-rect.top)/rect.height);
+  }
+  pad.addEventListener('pointerdown',point);
+  pad.addEventListener('pointermove',event=>{if(event.pointerType==='mouse'||event.buttons)point(event)});
+  pad.addEventListener('keydown',event=>{
+    const steps:Record<string,[number,number]>={ArrowLeft:[-.05,0],ArrowRight:[.05,0],ArrowUp:[0,-.05],ArrowDown:[0,.05]};
+    if(!steps[event.key])return;
+    event.preventDefault();
+    const [dx,dy]=steps[event.key];
+    positionLens(pad,Number(pad.dataset.x??.5)+dx,Number(pad.dataset.y??.5)+dy);
+  });
+}
+modes.addEventListener('click',event=>{
+  const button=(event.target as Element).closest<HTMLButtonElement>('button');
+  if(!button)return;
+  const zoom=button.dataset.mode==='zoom';
+  for(const option of modes.querySelectorAll('button'))option.setAttribute('aria-pressed',String(option===button));
+  for(const print of prints){
+    print.querySelector<HTMLElement>('.comparison')!.hidden=zoom;
+    print.querySelector<HTMLElement>('.zoom-pad')!.hidden=!zoom;
+  }
+  hint.textContent=zoom?(english?'Move the loupe across the print to inspect the fine lines.':'Mova a lupa sobre a prancha para examinar os traços mais finos.'):initialHint;
+});
 </script>
