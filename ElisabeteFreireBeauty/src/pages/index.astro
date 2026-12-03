@@ -95,6 +95,7 @@ const structuredData = {
         <div class="services-inner page-shell">
           <div class="services-copy">
             <h2 id="services-title">O que você <em>procura?</em></h2>
+            <div class="beauty-picker" hidden role="group" aria-label="Escolher atendimento">{services.map((service,i)=><button type="button" data-pick={i} aria-pressed={i===0}>{service.name}</button>)}</div>
             <div class="service-list" data-service-list>
               {services.map((service, index) => (
                 <article class="service-row" data-service-row data-index={index}>
@@ -168,11 +169,17 @@ const structuredData = {
         rows.forEach((row, i) => row.classList.toggle('is-active', i === index));
         images.forEach((image, i) => image.classList.toggle('is-active', i === index));
       }
-      rows.forEach((row, index) => {
-        row.addEventListener('mouseenter', () => showService(index));
-        row.addEventListener('focusin', () => showService(index));
-      });
-      showService(0);
+      const picker = document.querySelector<HTMLElement>('.beauty-picker')!;
+      const buttons = [...picker.querySelectorAll('button')];
+      function choose(index:number) {
+        showService(index);
+        buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(index===i)));
+        rows.forEach((row,i)=>row.hidden=i!==index);
+      }
+      buttons.forEach((button,i)=>button.addEventListener('click',()=>choose(i)));
+      picker.hidden = false;
+      choose(0);
+
     </script>
   </body>
 </html>

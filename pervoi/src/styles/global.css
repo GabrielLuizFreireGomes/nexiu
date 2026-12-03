@@ -206,3 +206,4 @@ em{font-style:normal}
 }
 @media(max-width:340px){.header-book{font-size:8px}.hero h1{font-size:24vw}.specialty-tab{font-size:25px}.specialty-tab span:first-child{display:none}.statement-overlay p{font-size:49px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+.work-paging:not([hidden]){display:flex;gap:8px}.work-paging button{width:46px;height:46px;border-radius:50%;font:24px/1 system-ui;border:1px solid currentColor;color:inherit;background:transparent;cursor:pointer}.work-paging button:disabled{opacity:.4}.work-item:focus-visible{outline:3px solid currentColor;outline-offset:-3px}

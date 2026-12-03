@@ -76,11 +76,11 @@
 .lower { transform:translate(calc(var(--open)*-14%),calc(var(--open)*11%)) rotate(calc(var(--open)*-16deg)) scale(calc(1 + var(--open)*.44)); }
 .glass-edge { border:1px solid #dce8d287; transform:translate(calc(var(--open)*19%),calc(var(--open)*1%)) rotate(calc(var(--open)*8deg)); }
 .specimen-caption { position:absolute; left:var(--inset); bottom:8%; text-shadow:0 2px 16px #061725; }
-.specimen-caption h1 { font:400 clamp(5rem,9vw,10rem)/.8 var(--serif); letter-spacing:-.045em; }
+.specimen-caption h2 { font:400 clamp(5rem,9vw,10rem)/.8 var(--serif); letter-spacing:-.045em; }
 .specimen-caption p { margin:18px 0 24px; font:normal .85rem ui-monospace,monospace; }.specimen-caption p span { color:#cbd898; }
 .specimen-caption a { display:inline-block; padding:11px 16px; color:#152d38; background:#e5edaa; text-shadow:none; font-weight:680; }
 .exposure-track { position:absolute; bottom:0; width:100%; height:3px; background:#547185; }.exposure-track i { display:block;height:100%;background:#e7edb0; transform-origin:left; transform:scaleX(var(--ink)); }
-@media(max-width:700px) { .print-bed { left:64%;top:36%;height:59%; } .exposure-stage { height:80svh; min-height:490px; } .specimen-caption { bottom:5%; } .specimen-caption h1 { font-size:clamp(4.1rem,16vw,6rem); } }
+@media(max-width:700px) { .print-bed { left:64%;top:36%;height:59%; } .exposure-stage { height:80svh; min-height:490px; } .specimen-caption { bottom:5%; } .specimen-caption h2 { font-size:clamp(4.1rem,16vw,6rem); } }
 @media(prefers-reduced-motion:reduce) { .exposure.assembled {padding-bottom:0} .exposure-stage {position:relative} }
 @media(prefers-reduced-motion:no-preference) {
   .azul-plate:not([hidden]) .plate-frame { animation:print-settle .55s cubic-bezier(.2,.7,.2,1) both; transform-origin:45% 80%; }
@@ -103,17 +103,41 @@
 .exposure-stage::before {content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 64% 35%,#b43a21,#481910 56%,#1b1413);opacity:var(--open)}
 .print-bed::before {content:'';position:absolute;inset:-3%;border:1px solid #f6e6be70;outline:5px solid #09152459;background:repeating-linear-gradient(90deg,#e5dfc880 0 1px,transparent 1px 14px) top left/100% 5px no-repeat}
 .print-paper {box-shadow:8px 12px 0 #131b2359,16px 20px 40px #0008}
-.specimen-caption h1,.azul-desk h2,.azul-origins h2 {font-family:'Futura Md BT',Jost,sans-serif;font-weight:800;font-style:normal;letter-spacing:-.065em}
-.specimen-caption h1 {font-size:clamp(4rem,8vw,8.8rem);line-height:.89}
+.specimen-caption h2,.azul-desk h2,.azul-origins h2 {font-family:'Futura Md BT',Jost,sans-serif;font-weight:800;font-style:normal;letter-spacing:-.065em}
+.specimen-caption h2 {font-size:clamp(4rem,8vw,8.8rem);line-height:.89}
 .specimen-caption {bottom:9%;max-width:47%}.specimen-caption p {line-height:1.5}
 .run-exposure {display:inline-flex;align-items:center;min-height:47px;background:#f0e5c9;color:#202226;padding:10px 15px;margin:0 12px 6px 0;font-weight:720}
 .specimen-caption a {background:transparent;color:#fff3d9;text-decoration:underline;text-underline-offset:4px;padding:10px 0;font-size:.88rem}
 .azul-desk {background:#dcd9cb}.desk-view {background:repeating-linear-gradient(90deg,#262a2c 0 3px,#343a3c 3px 5px);border:10px solid #22292c}.azul-plate figcaption{color:#f4ecd8}
-@media(max-width:700px){.specimen-caption {max-width:94%;bottom:4%}.specimen-caption h1 {font-size:clamp(3.35rem,12vw,5.8rem)}.specimen-caption p{margin:10px 0}.print-bed{top:34%}.specimen-caption {background:linear-gradient(90deg,#111b22bb,transparent)}}
+@media(max-width:700px){.specimen-caption {max-width:94%;bottom:4%}.specimen-caption h2 {font-size:clamp(3.35rem,12vw,5.8rem)}.specimen-caption p{margin:10px 0}.print-bed{top:34%}.specimen-caption {background:linear-gradient(90deg,#111b22bb,transparent)}}
 
 @media(prefers-reduced-motion:no-preference) {
  .frond {opacity:calc(.16 + var(--open)*.8)}
  .upper {transform-origin:51% 47%}
  .lower {transform-origin:62% 87%}
  .print-bed canvas {display:block}
+}
+
+.azul-word,.azul-foot>div {font:800 clamp(20px,2.15vw,34px)/1 Jost,sans-serif;letter-spacing:-.055em}
+.azul-mark {width:.82em;height:.82em}
+.atlas {background:#f0eddf;color:#132f51;padding:clamp(26px,4vw,64px) var(--inset) clamp(35px,6vw,88px)}
+.atlas-heading {display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid currentColor;padding-bottom:16px}
+.atlas-heading h1 {font:800 clamp(46px,7.7vw,120px)/.94 Jost,sans-serif;letter-spacing:-.07em}
+.atlas-heading p,.atlas-caption small {font:.78rem/1.4 ui-monospace,monospace}
+.atlas-leaves {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2.6vw,46px);padding-top:clamp(22px,3.5vw,58px)}
+.atlas-art {background:#d4cfbf;padding:clamp(5px,1vw,17px);box-shadow:0 8px 15px #272a261a;transform:rotate(-1.4deg);transition:transform .45s}
+.atlas-leaves a:nth-child(2) .atlas-art {transform:rotate(1.6deg)}
+.atlas-leaves a:is(:hover,:focus-visible) .atlas-art {transform:translateY(-6px) rotate(0)}
+.atlas-art img {display:block;width:100%;aspect-ratio:3266/4000;object-fit:cover}
+.atlas-caption {display:flex;justify-content:space-between;align-items:center;gap:4px;padding-top:14px}
+.atlas-caption small,.atlas-caption i {display:block}.atlas-caption i {font:italic clamp(18px,2.6vw,38px)/1.1 var(--serif)}
+@media(max-width:620px){.atlas{padding-inline:14px}.atlas-heading{display:block}.atlas-heading p{margin-top:12px}.atlas-leaves{gap:9px}.atlas-caption{align-items:start}.atlas-caption i{font-size:clamp(16px,4.4vw,23px);overflow-wrap:anywhere}.atlas-caption b{display:none}.atlas-caption small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.atlas-art{transition:none}.atlas-leaves a:is(:hover,:focus-visible) .atlas-art{transform:none}}
+
+.atlas-return{display:block;padding:16px var(--inset);background:#dcd9cb;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+ .atlas-leaves a {animation:place-sheet .75s cubic-bezier(.18,.78,.16,1) both}
+ .atlas-leaves a:nth-child(2){animation-delay:95ms}
+ .atlas-leaves a:nth-child(3){animation-delay:190ms}
+ @keyframes place-sheet {from{translate:0 22px;rotate:2deg;opacity:.55}to{translate:0 0;rotate:0deg;opacity:1}}
 }

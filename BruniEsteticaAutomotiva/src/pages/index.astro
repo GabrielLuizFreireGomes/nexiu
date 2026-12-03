@@ -140,9 +140,7 @@ const gallery = [
           </div>
         </div>
         <div class="hero__rail shell" aria-label="Especialidades da Bruni">
-          <span>POLIMENTO TÉCNICO</span><i aria-hidden="true"></i>
-          <span>HIGIENIZAÇÃO</span><i aria-hidden="true"></i>
-          <span>VITRIFICAÇÃO</span>
+          {services.map((service,index)=><a href={`#cuidado-${index}`}>{service.name} <span aria-hidden="true">↘</span></a>)}
           <span class="hero__rail-end" aria-hidden="true">BRUNI / SJC</span>
         </div>
       </section>
@@ -162,8 +160,8 @@ const gallery = [
             <p>Escolha o que seu carro precisa e fale diretamente com a equipe para receber uma indicação e um orçamento.</p>
           </div>
           <div class="services__list">
-            {services.map((service) => (
-              <article class="service-row" data-reveal>
+            {services.map((service,index) => (
+              <article id={`cuidado-${index}`} class="service-row" tabindex="-1" data-reveal>
                 <span class="service-row__tag">{service.tag}</span>
                 <div class="service-row__body"><h3>{service.name}</h3><p>{service.description}</p></div>
                 <a class="service-row__link" href={whatsapp(service.name.toLowerCase())} target="_blank" rel="noopener noreferrer" aria-label={service.action + ' pelo WhatsApp, abre em nova aba'}><strong>{service.action}</strong><small>VIA WHATSAPP</small></a>

@@ -103,6 +103,11 @@ const year = new Date().getFullYear();
             </div>
           </div>
         </div>
+        <details class="quote-example">
+          <summary>{language==='en'?'Try the Bruni quote request':'Experimente o pedido de orçamento da Bruni'}</summary>
+          <fieldset><legend>{language==='en'?'Choose a service':'Escolha o serviço'}</legend>
+          {['Polimento','Higienização','Vitrificação'].map((service,index)=><label><input type="radio" name="demo-service" checked={index===0}/><span>{language==='en'?['Polishing','Interior cleaning','Paint protection'][index]:service}</span><em>{language==='en'?'Draft message':'Mensagem preparada'}<br/>Olá! Vim pelo site da Bruni e gostaria de um orçamento de {service.toLowerCase()} para meu carro.</em></label>)}</fieldset>
+        </details>
         <nav class="work-samples" aria-label={language === 'en' ? 'Explore two websites' : 'Explore dois sites'}>
           {[[1, 'Bruni', language === 'en' ? 'Explore the workshop' : 'Ver o site da oficina'], [2, 'Daniela Moraes', language === 'en' ? 'Explore the salon' : 'Ver o site do salão']].map(([index,name,action]) => {
             const project = copy.portfolio[Number(index)];

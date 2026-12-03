@@ -19,7 +19,7 @@ const plates = [
 ];
 const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(en ? 'Hi Gabriel! I explored Oficina Azul and would like to discuss a website.' : 'Oi, Gabriel! Vi a Oficina Azul e queria conversar sobre um site.')}`;
 ---
-<Layout language={language} languageLinks={azulLinks} title={title} description={description} previewImage={`/oficina-azul/card-${en ? 'en' : 'pt'}-exposicao.jpg`} previewAlt={en ? 'Oficina Azul exhibition with an enlarged botanical cyanotype.' : 'Exposição Oficina Azul com um cianótipo botânico ampliado.'}>
+<Layout language={language} languageLinks={azulLinks} title={title} description={description} previewImage={`/oficina-azul/card-${en ? 'en' : 'pt'}-atlas.jpg`} previewAlt={en ? 'Oficina Azul exhibition with an enlarged botanical cyanotype.' : 'Exposição Oficina Azul com um cianótipo botânico ampliado.'}>
   <a class="skip-link" href="#conteudo">{en ? 'Skip to content' : 'Pular para o conteúdo'}</a>
   <div class="azul">
     <header class="azul-head">
@@ -28,23 +28,12 @@ const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(en ? 'Hi 
       <LanguageSwitch language={language} links={azulLinks}/>
     </header>
     <main id="conteudo">
-      <section class="exposure" aria-labelledby="specimen-title">
-        <div class="exposure-stage">
-          <div class="print-bed" aria-hidden="true">
-            <div class="registration"></div>
-            <div class="print-paper"></div>
-            <img class="frond upper" src="/oficina-azul/ramo-0.webp" alt="" />
-            <img class="frond lower" src="/oficina-azul/ramo-1.webp" alt="" />
-            <div class="glass-edge"></div>
-          </div>
-          <div class="specimen-caption">
-            <h1 id="specimen-title">{en ? 'Contact' : 'Prova'}<br/>{en ? 'print' : 'de contato'}</h1>
-            <p><i>Gelidium rostratum</i> <span>·</span> Anna Atkins, c. 1853</p>
-            <button class="run-exposure" type="button" hidden>{en ? 'Expose the plate' : 'Expor a prancha'} ⊙</button>
-            <a href="#mesa">{en ? 'Handle the three prints' : 'Manusear as três pranchas'} ↘</a>
-          </div>
-          <div class="exposure-track" aria-hidden="true"><i></i></div>
-        </div>
+      <section class="atlas" id="colecao" aria-labelledby="atlas-title">
+        <div class="atlas-heading"><h1 id="atlas-title">{en ? 'Atlas of algae' : 'Atlas de algas'}</h1><p>Anna Atkins <span>／</span> c. 1853</p></div>
+        <div class="atlas-leaves">{plates.map((plate,index)=><a href="#mesa" data-open-plate={plate.key}>
+          <div class="atlas-art"><img src={`/oficina-azul/${plate.key}.webp`} alt={plate.alt} width="1030" height="1262" fetchpriority={index===0?'high':'auto'}/></div>
+          <div class="atlas-caption"><span><small>{['01','02','03'][index]} / 03</small><i>{plate.name}</i></span><b aria-hidden="true">↗</b></div>
+        </a>)}</div>
       </section>
       <section class="azul-desk" id="mesa" aria-labelledby="desk-title">
         <div class="desk-head"><h2 id="desk-title">{en ? 'The light table' : 'Mesa de luz'}</h2><p>{en ? 'Choose a print and slide your finger across the paper.' : 'Escolha uma prancha e deslize o dedo sobre o papel.'}</p></div>
@@ -70,6 +59,25 @@ const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(en ? 'Hi 
             </div>
             <noscript><p>{en ? 'Explore the three original prints below.' : 'Veja abaixo as três pranchas no acervo original.'}</p></noscript>
           </div>
+        </div>
+      </section>
+      <a class="atlas-return" href="#colecao">↑ {en ? 'Return to the atlas' : 'Voltar ao atlas'}</a>
+      <section class="exposure" aria-labelledby="specimen-title">
+        <div class="exposure-stage">
+          <div class="print-bed" aria-hidden="true">
+            <div class="registration"></div>
+            <div class="print-paper"></div>
+            <img class="frond upper" src="/oficina-azul/ramo-0.webp" alt="" />
+            <img class="frond lower" src="/oficina-azul/ramo-1.webp" alt="" />
+            <div class="glass-edge"></div>
+          </div>
+          <div class="specimen-caption">
+            <h2 id="specimen-title">Gelidium<br/>rostratum</h2>
+            <p><i>Gelidium rostratum</i> <span>·</span> Anna Atkins, c. 1853</p>
+            <button class="run-exposure" type="button" hidden>{en ? 'Expose the plate' : 'Expor a prancha'} ⊙</button>
+            <a href="#mesa">{en ? 'Handle the three prints' : 'Manusear as três pranchas'} ↘</a>
+          </div>
+          <div class="exposure-track" aria-hidden="true"><i></i></div>
         </div>
       </section>
       <section class="azul-origins" id="origem"><h2>{en ? 'The originals' : 'Os originais'}</h2><div><p>{en ? 'In the nineteenth century, Anna Atkins placed seaweed directly onto sensitized paper. Light recorded the silhouette of each specimen. These three works belong to The Metropolitan Museum of Art and are available through its Open Access collection.' : 'No século XIX, Anna Atkins colocava as algas diretamente sobre papel sensibilizado. A luz registrava a silhueta de cada exemplar. Estas três obras pertencem ao Metropolitan Museum of Art e estão disponíveis em domínio público no acervo Open Access.'}</p>
@@ -119,7 +127,11 @@ const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(en ? 'Hi 
     preference.addEventListener('change', schedule);
     compose();
     Promise.allSettled([...stage.querySelectorAll('img')].map(image => image.decode())).then(() => {
-      if (window.scrollY < 12 && !preference.matches) project();
+      if (preference.matches) return;
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) { project(); observer.disconnect(); }
+      }, {threshold:.4});
+      observer.observe(stage);
     });
     // Bend narrow bands of each photographic silhouette around its stem.
     // The original photographs remain available while decoding or without canvas.
@@ -197,6 +209,22 @@ const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(en ? 'Hi 
     for (const control of desk.querySelectorAll<HTMLElement>('.desk-controls,.reveal-tools')) control.hidden = false;
     desk.querySelector('fieldset')!.addEventListener('change', selectPlate);
     slider.addEventListener('input', reveal);
+    for (const choice of document.querySelectorAll<HTMLAnchorElement>('[data-open-plate]')) {
+      choice.addEventListener('click', () => {
+        const option = desk.querySelector<HTMLInputElement>(`input[value="${choice.dataset.openPlate}"]`)!;
+        option.checked = true;
+        selectPlate();
+        option.focus({preventScroll:true});
+      });
+    }
+    document.querySelector('.atlas-return')?.addEventListener('click', event => {
+      event.preventDefault();
+      const key = desk.querySelector<HTMLInputElement>('input[name=plate]:checked')!.value;
+      const link = document.querySelector<HTMLAnchorElement>(`[data-open-plate="${key}"]`)!;
+      link.focus({preventScroll:true});
+      document.getElementById('colecao')!.scrollIntoView({block:'start'});
+      history.replaceState(null,'','#colecao');
+    });
     selectPlate();
     reveal();
   </script>

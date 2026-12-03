@@ -221,3 +221,4 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .hero-stroke path { stroke-dashoffset: 0; }
 }
+.beauty-picker:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.beauty-picker button{border:1px solid #795964;border-radius:22px;padding:8px 15px;min-height:44px;color:#4c3540;background:transparent;cursor:pointer}.beauty-picker button[aria-pressed=true]{background:#563645;color:white}.service-row[hidden]{display:none}

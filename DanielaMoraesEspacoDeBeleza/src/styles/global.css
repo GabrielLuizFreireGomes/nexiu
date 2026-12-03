@@ -356,3 +356,4 @@ h1, h2, p { margin-top: 0; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .hero-signature path { stroke-dashoffset: 0; }
 }
+.work-photo figcaption{flex-wrap:wrap;gap:5px 12px}.work-photo .book-photo{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:4px}.work-photo:focus-within .work-image{outline:2px solid currentColor;outline-offset:3px}
