@@ -3,11 +3,11 @@
     {Array.from({length:6},(_,i)=><g transform={`rotate(${60*i} 32 32)`}><path class="blade" d="M32 3C48 7 50 19 40 29L34 31C41 19 36 13 32 3Z"/></g>)}
     <circle cx="32" cy="32" r="3"/>
   </svg>
-  <span>Oficina <i>Azul</i></span>
+  <span>Oficina Azul</span>
 </a>
 <style>
 .maker{display:inline-flex;align-items:center;gap:9px;color:inherit;text-decoration:none}
-svg{width:43px;height:43px;fill:currentColor}.maker span{font:600 23px/1 Georgia,serif;letter-spacing:-.065em}.maker i{font-weight:400}
+svg{width:43px;height:43px;fill:currentColor}.maker span{font:680 21px/1 var(--font),Arial,sans-serif;letter-spacing:-.038em}
 .blade{transform-origin:32px 32px}
 @media(prefers-reduced-motion:no-preference){.blade{animation:bloom 1.3s cubic-bezier(.16,.8,.2,1) both}.maker:is(:hover,:focus-visible) svg{transform:rotate(60deg)}svg{transition:transform .9s cubic-bezier(.22,.7,.25,1)}@keyframes bloom{from{transform:rotate(-45deg) scale(.52)}to{transform:none}}}
 </style>

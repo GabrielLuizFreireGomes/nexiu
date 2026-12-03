@@ -141,3 +141,4 @@
  .atlas-leaves a:nth-child(3){animation-delay:190ms}
  @keyframes place-sheet {from{translate:0 22px;rotate:2deg;opacity:.55}to{translate:0 0;rotate:0deg;opacity:1}}
 }
+.azul-origins li:has(.archive-download){display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:6px 16px}.azul-origins .archive-download{font:500 14px var(--font);text-underline-offset:4px}

@@ -1,0 +1,49 @@
+---
+import OficinaMark from './OficinaMark.astro';
+import { azulLinks } from '../data/language';
+interface Props { en: boolean }
+const { en } = Astro.props;
+const specimens = [
+  ['gelidium','Gelidium rostratum'], ['chorda','Chorda filum'], ['sphacelaria','Sphacelaria scoparia']
+];
+---
+<header class="bath" id="colecao" data-language={en?'en':'pt'}>
+  <div class="water">
+    <img class="surface" src="/oficina-azul/banho/gelidium-bath.webp" width="1600" height="1000" fetchpriority="high" alt={en?'Gelidium fronds in a bath of copper and blue pigment':'Ramos de Gelidium em um banho de pigmento cobre e azul'}/>
+    <canvas width="1600" height="1000" aria-hidden="true"></canvas>
+    <i class="ripple" aria-hidden="true"></i>
+  </div>
+  <div class="head"><OficinaMark/><nav><a class="archive" href="#mesa">{en?'Light table':'Mesa de luz'}</a><a href={azulLinks[en?'pt-BR':'en']} lang={en?'pt':'en'}>{en?'PT':'EN'}</a></nav></div>
+  <div class="title"><h1><span>{en?'Bath of':'Banho de'}</span><img src={'/oficina-azul/banho/'+(en?'blue-liquid':'azul-liquido')+'.webp'} alt={en?'blue':'azul'} width="1116" height="423"/></h1></div>
+  <div class="operation">
+    <p class="guide" hidden><span class="mouse-hint">{en?'Move the pointer over the copper to reveal the blue.':'Passe o mouse sobre o cobre para revelar o azul.'}</span><span class="touch-hint">{en?'Draw on the copper with your finger.':'Desenhe com o dedo sobre o cobre.'}</span></p>
+    <div class="commands" hidden>
+      <button class="immerse" type="button"><span class="shutter" aria-hidden="true"><i></i></span><span class="verb">{en?'Immerse the sheet':'Mergulhar a folha'}</span></button>
+      <button class="save" type="button" hidden>{en?'Download impression':'Baixar impressão'} ↓</button>
+    </div>
+  </div>
+  <fieldset class="samples" hidden><legend>{en?'Specimen':'Espécime'}</legend>
+    {specimens.map(([key,name],i)=><label><input type="radio" name="bath-specimen" value={key} data-name={name} checked={i===0}/><span class="sample"><img src={'/oficina-azul/'+key+'-small.webp'} alt="" width="45" height="54"/></span><span class="species">{name}<small>Anna Atkins · c. 1853</small></span></label>)}
+  </fieldset>
+  <p class="sr status" aria-live="polite"></p>
+  <noscript><a class="fallback" href="#mesa">{en?'Explore the original prints':'Explorar as pranchas originais'} ↓</a></noscript>
+</header>
+<style>
+.bath{position:relative;isolation:isolate;overflow:hidden;min-height:610px;height:clamp(610px,95svh,1050px);background:#102437;color:#fff1d9}
+.water,.water:after,.surface,canvas{position:absolute;inset:0;width:100%;height:100%}.water{overflow:hidden;touch-action:pan-y;cursor:crosshair}.surface,canvas{object-fit:cover;object-position:50% 50%;display:block}.water:after{content:'';pointer-events:none;background:linear-gradient(90deg,#100f1ac2,transparent 50%),linear-gradient(0deg,#0c1021b0,transparent 22%,transparent 88%,#10152460)}.surface{pointer-events:none}canvas{touch-action:pan-y}
+.head{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:20px var(--inset);pointer-events:none}.head>*{pointer-events:auto}.head nav{display:flex;align-items:center;gap:24px}.head a{color:inherit}.head nav a{text-decoration:none;font-size:14px}.head nav a:last-child{border:1px solid #fff5dc83;padding:8px 10px;border-radius:50%}.head nav a:hover{text-decoration:underline}
+.title{position:absolute;pointer-events:none}.operation{position:absolute;left:var(--inset);bottom:10%;max-width:49%;pointer-events:none}.guide{font-size:clamp(16px,1.35vw,23px);line-height:1.28;max-width:25ch;margin:0 0 18px;text-shadow:0 1px 6px #101020}.commands{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;pointer-events:auto}.commands button{cursor:pointer;color:inherit;font:600 15px var(--font),Arial;border:0;background:none}.immerse{display:flex;align-items:center;gap:12px;padding:0}.shutter{display:grid;place-items:center;width:55px;height:55px;border-radius:50%;background:conic-gradient(from 25deg,#f8dfb6,#513d47 22%,#f4d4b4 43%,#685c59 60%,#dbc8af 82%,#f1d6bb);box-shadow:0 3px 0 #4f4447,0 7px 14px #080f1b80,inset 0 0 0 1px #f3d8b6}.shutter i{width:76%;height:76%;border-radius:50%;border:3px solid #29383b;box-shadow:inset -3px -4px 8px #0e2536,inset 2px 3px 5px #c4e5d1;background:radial-gradient(circle at 36% 27%,#cff5ec,#657e89 19%,#345975 40%,#152d42 74%)}.immerse:active .shutter{transform:translateY(2px)}.commands .save{text-decoration:underline;text-underline-offset:5px;padding:9px 2px}
+.samples{position:absolute;right:var(--inset);bottom:7%;border:0;padding:0;margin:0;display:flex;align-items:flex-end;gap:10px}.samples legend,.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}.samples label{position:relative;cursor:pointer}.samples input{position:absolute;opacity:0;width:1px;height:1px}.sample{display:block;transform:rotate(5deg);background:#dbcbb1;border:2px solid #d7c4a3;padding:3px;box-shadow:2px 5px 8px #09102085}.sample img{display:block;width:36px;height:44px;object-fit:cover}.samples :checked+.sample{transform:translateY(-9px) rotate(-5deg);outline:1px solid #fff2d7;outline-offset:3px}.samples :focus-visible+.sample{outline:3px solid #ffb67e;outline-offset:4px}.species{display:none;position:absolute;right:0;bottom:calc(100% + 21px);color:#fff3cf;white-space:nowrap;font:italic 20px var(--serif);text-shadow:0 2px 6px #151324}.samples :checked~.species{display:block}.fallback{position:absolute;bottom:3%;left:var(--inset);color:inherit}.ripple{position:absolute;z-index:1;pointer-events:none;width:75px;height:75px;border-radius:50%;border:1px solid #fff6c999;opacity:0;transform:translate(-50%,-50%);box-shadow:0 0 0 6px #d1eafb21,inset 0 0 0 3px #e8deb01c}
+@media(prefers-reduced-motion:no-preference){.ripple.pulse{animation:spread 1s ease-out}.sample{transition:transform .35s}.water{animation:develop .95s ease-out}@keyframes develop{from{filter:brightness(.82)}}@keyframes spread{from{opacity:.8;transform:translate(-50%,-50%) scale(.25)}to{opacity:0;transform:translate(-50%,-50%) scale(2)}}}
+@media(max-width:700px){.bath{height:clamp(700px,94svh,950px);min-height:0}.head{padding:14px var(--inset)}.head nav{gap:12px}.water:after{background:linear-gradient(0deg,#141523ed,transparent 38%,transparent 74%,#10132265),linear-gradient(100deg,#16142566,transparent 62%)}.surface,canvas{object-position:66% 50%}.operation{max-width:90%;bottom:6%}.guide{font-size:16px;max-width:23ch;margin-bottom:13px}.shutter{width:45px;height:45px}.samples{bottom:27%;right:6%;gap:8px}.sample img{width:25px;height:34px}.species{font-size:18px}.commands{gap:12px}.commands button{font-size:14px}}
+.title{top:28%;left:var(--inset);width:min(54%,930px)}.title h1{font:600 clamp(17px,1.6vw,26px)/1 var(--font),Arial,sans-serif;letter-spacing:.015em;margin:0}
+.title h1 span{display:block;padding-left:1.1%;color:#fff2d8}.title h1 img{display:block;width:100%;height:auto;margin-top:13px;filter:drop-shadow(4px 9px 6px #0c1b283e)}
+@media(prefers-reduced-motion:no-preference){.title h1 img{transform:translateY(var(--float,0px)) rotate(var(--roll,0deg));transition:transform .7s cubic-bezier(.2,.72,.25,1)}}
+@media(max-width:700px){.title{width:87%;left:5%;top:18%}.title h1{font-size:20px}}
+.touch-hint{display:none}.species{font:550 15px/1.2 var(--font),Arial,sans-serif;text-align:right}.species small{display:block;margin-top:3px;font-size:12px;font-weight:400;color:#f2e8d8}.species{padding:5px 8px;background:#10182c8a;border-radius:3px}
+@media(pointer:coarse){.touch-hint{display:inline}.mouse-hint{display:none}}
+@media(max-width:700px){.water:after{background:linear-gradient(0deg,#141523ed,transparent 38%,transparent 74%,#10132265),radial-gradient(ellipse at 26% 27%,#100d21a8,transparent 54%)}}
+</style>
+<script>
+import '../scripts/print-bath';
+</script>

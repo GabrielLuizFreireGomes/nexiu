@@ -5,7 +5,7 @@ import '@fontsource/instrument-serif/latin-400-italic.css';
 import Layout from '../layouts/Layout.astro';
 import OficinaMark from './OficinaMark.astro';
 import LightTable from './LightTable.astro';
-import PosterGallery from './PosterGallery.astro';
+import PrintBath from './PrintBath.astro';
 import { azulLinks, homeLinks, type Language } from '../data/language';
 import { WHATSAPP_NUMBER } from '../data/site';
 import '../styles/oficina-azul.css';
@@ -21,11 +21,11 @@ const plates = [
 ];
 const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(en ? 'Hi Gabriel! I explored Oficina Azul and would like to discuss a website.' : 'Oi, Gabriel! Vi a Oficina Azul e queria conversar sobre um site.')}`;
 ---
-<Layout language={language} languageLinks={azulLinks} title={title} description={description} previewImage={`/oficina-azul/card-${en ? 'en' : 'pt'}-cartazes.jpg`} previewAlt={en ? 'Three botanical posters in the Oficina Azul gallery.' : 'Três cartazes botânicos na galeria da Oficina Azul.'}>
+<Layout language={language} languageLinks={azulLinks} title={title} description={description} previewImage={`/oficina-azul/card-${en ? 'en' : 'pt'}-banho.jpg`} previewAlt={en ? 'A botanical impression in copper and blue pigment.' : 'Impressão botânica em pigmentos cobre e azul.'}>
   <a class="skip-link" href="#conteudo">{en ? 'Skip to content' : 'Pular para o conteúdo'}</a>
   <div class="azul">
     <main id="conteudo">
-      <PosterGallery en={en} />
+      <PrintBath en={en} />
       <LightTable {plates} {en} />
       <section class="exposure" aria-labelledby="specimen-title">
         <div class="exposure-stage">
@@ -38,15 +38,15 @@ const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(en ? 'Hi 
           </div>
           <div class="specimen-caption">
             <h2 id="specimen-title">Gelidium<br/>rostratum</h2>
-            <p><i>Gelidium rostratum</i> <span>·</span> Anna Atkins, c. 1853</p>
+            <p>Anna Atkins · c. 1853</p>
             <button class="run-exposure" type="button" hidden>{en ? 'Expose the plate' : 'Expor a prancha'} ⊙</button>
-            <a href="#mesa">{en ? 'Handle the three prints' : 'Manusear as três pranchas'} ↘</a>
+            <a href="#mesa">{en ? 'Back to the light table' : 'Voltar à mesa de luz'} ↑</a>
           </div>
           <div class="exposure-track" aria-hidden="true"><i></i></div>
         </div>
       </section>
       <section class="azul-origins" id="origem"><h2>{en ? 'The originals' : 'Os originais'}</h2><div><p>{en ? 'In the nineteenth century, Anna Atkins placed seaweed directly onto sensitized paper. Light recorded the silhouette of each specimen. These three works belong to The Metropolitan Museum of Art and are available through its Open Access collection.' : 'No século XIX, Anna Atkins colocava as algas diretamente sobre papel sensibilizado. A luz registrava a silhueta de cada exemplar. Estas três obras pertencem ao Metropolitan Museum of Art e estão disponíveis em domínio público no acervo Open Access.'}</p>
-      <ul>{plates.map(p=><li><a href={`https://www.metmuseum.org/art/collection/search/${p.id}`}>{p.name} ↗</a></li>)}</ul></div></section>
+      <ul>{plates.map(p=><li><a href={`https://www.metmuseum.org/art/collection/search/${p.id}`}>{p.name} ↗</a><a class="archive-download" href={`/oficina-azul/cartazes/${p.key}.jpg`} download>{en?"Download poster":"Baixar cartaz"} ↓</a></li>)}</ul></div></section>
     </main>
     <footer class="azul-foot"><OficinaMark/><p>{en ? 'Digital exhibition by NexIU.' : 'Exposição digital por NexIU.'}</p><a href={homeLinks[language]+'#portfolio'}>← {en ? 'NexIU portfolio' : 'Portfólio da NexIU'}</a><a href={wa}>{en ? 'Talk to Gabriel' : 'Falar com o Gabriel'} ↗</a></footer>
   </div>
