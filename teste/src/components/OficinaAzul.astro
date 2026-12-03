@@ -3,7 +3,7 @@ import '@fontsource/instrument-serif/latin-400.css';
 import '@fontsource/jost/latin-800.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import Layout from '../layouts/Layout.astro';
-import LanguageSwitch from './LanguageSwitch.astro';
+import FoldedCover from './FoldedCover.astro';
 import { azulLinks, homeLinks, type Language } from '../data/language';
 import { WHATSAPP_NUMBER } from '../data/site';
 import '../styles/oficina-azul.css';
@@ -22,19 +22,8 @@ const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(en ? 'Hi 
 <Layout language={language} languageLinks={azulLinks} title={title} description={description} previewImage={`/oficina-azul/card-${en ? 'en' : 'pt'}-atlas.jpg`} previewAlt={en ? 'Oficina Azul exhibition with an enlarged botanical cyanotype.' : 'Exposição Oficina Azul com um cianótipo botânico ampliado.'}>
   <a class="skip-link" href="#conteudo">{en ? 'Skip to content' : 'Pular para o conteúdo'}</a>
   <div class="azul">
-    <header class="azul-head">
-      <a class="azul-word" href="#conteudo"><i class="azul-mark" aria-hidden="true"></i>Oficina Azul</a>
-      <nav aria-label={en ? 'Exhibition navigation' : 'Navegação da exposição'}><a href="#mesa">{en ? 'Light table' : 'Mesa de luz'}</a><a href="#origem">{en ? 'The originals' : 'Os originais'}</a></nav>
-      <LanguageSwitch language={language} links={azulLinks}/>
-    </header>
     <main id="conteudo">
-      <section class="atlas" id="colecao" aria-labelledby="atlas-title">
-        <div class="atlas-heading"><h1 id="atlas-title">{en ? 'Atlas of algae' : 'Atlas de algas'}</h1><p>Anna Atkins <span>／</span> c. 1853</p></div>
-        <div class="atlas-leaves">{plates.map((plate,index)=><a href="#mesa" data-open-plate={plate.key}>
-          <div class="atlas-art"><img src={`/oficina-azul/${plate.key}.webp`} alt={plate.alt} width="1030" height="1262" fetchpriority={index===0?'high':'auto'}/></div>
-          <div class="atlas-caption"><span><small>{['01','02','03'][index]} / 03</small><i>{plate.name}</i></span><b aria-hidden="true">↗</b></div>
-        </a>)}</div>
-      </section>
+      <FoldedCover en={en} />
       <section class="azul-desk" id="mesa" aria-labelledby="desk-title">
         <div class="desk-head"><h2 id="desk-title">{en ? 'The light table' : 'Mesa de luz'}</h2><p>{en ? 'Choose a print and slide your finger across the paper.' : 'Escolha uma prancha e deslize o dedo sobre o papel.'}</p></div>
         <div class="desk-layout">
@@ -61,7 +50,7 @@ const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(en ? 'Hi 
           </div>
         </div>
       </section>
-      <a class="atlas-return" href="#colecao">↑ {en ? 'Return to the atlas' : 'Voltar ao atlas'}</a>
+      <a class="atlas-return" href="#colecao">↑ {en ? 'Return to the cover' : 'Voltar à capa'}</a>
       <section class="exposure" aria-labelledby="specimen-title">
         <div class="exposure-stage">
           <div class="print-bed" aria-hidden="true">
@@ -209,22 +198,6 @@ const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(en ? 'Hi 
     for (const control of desk.querySelectorAll<HTMLElement>('.desk-controls,.reveal-tools')) control.hidden = false;
     desk.querySelector('fieldset')!.addEventListener('change', selectPlate);
     slider.addEventListener('input', reveal);
-    for (const choice of document.querySelectorAll<HTMLAnchorElement>('[data-open-plate]')) {
-      choice.addEventListener('click', () => {
-        const option = desk.querySelector<HTMLInputElement>(`input[value="${choice.dataset.openPlate}"]`)!;
-        option.checked = true;
-        selectPlate();
-        option.focus({preventScroll:true});
-      });
-    }
-    document.querySelector('.atlas-return')?.addEventListener('click', event => {
-      event.preventDefault();
-      const key = desk.querySelector<HTMLInputElement>('input[name=plate]:checked')!.value;
-      const link = document.querySelector<HTMLAnchorElement>(`[data-open-plate="${key}"]`)!;
-      link.focus({preventScroll:true});
-      document.getElementById('colecao')!.scrollIntoView({block:'start'});
-      history.replaceState(null,'','#colecao');
-    });
     selectPlate();
     reveal();
   </script>

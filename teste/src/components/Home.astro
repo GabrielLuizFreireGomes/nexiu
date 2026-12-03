@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Button from '../components/Button.astro';
 import Logo from '../components/Logo.astro';
+import StudioOpening from './StudioOpening.astro';
 import ProjectShowcase from './ProjectShowcase.astro';
 import HolidayIntro from './HolidayIntro.astro';
 import HolidayLights from './HolidayLights.astro';
@@ -24,7 +25,7 @@ const quoteUrl = holiday ? whatsapp(copy.holiday.message) : WHATSAPP_URL;
 const year = new Date().getFullYear();
 ---
 
-<Layout language={language} languageLinks={homeLinks}>
+<Layout language={language} languageLinks={homeLinks} previewImage="/portfolio/nexiu-relevo.jpg" previewAlt={language === 'en' ? 'NexIU sculpted in silver and red' : 'A marca NexIU em relevo prateado e vermelho'}>
   <a class="skip-link" href="#conteudo">{copy.skip}</a>
   {holiday && <HolidayIntro />}
   <!-- Cursor -->
@@ -90,57 +91,21 @@ const year = new Date().getFullYear();
   </aside>
 
   <main id="conteudo" tabindex="-1">
-    <!-- Hero -->
-    <section class:list={['home-hero', { 'home-hero--holiday': holiday }]} id="inicio" aria-labelledby="home-title">
-      <div class="container">
-        <div class="studio-opening">
-          <h1 class="home-hero__title" id="home-title"><span>{copy.hero[0]}{' '}</span><span>{copy.hero[1]}</span></h1>
-          <div class="studio-intro">
-            <p class="home-hero__lead">{copy.lead}</p>
-            <div class="home-hero__actions">
-              <Button href={quoteUrl} label={copy.quote} tone="red" icon="whatsapp" external />
-              <a class="home-hero__work link-line" href="#portfolio">{copy.seeWork} <span aria-hidden="true">↘</span></a>
-            </div>
-          </div>
-        </div>
-        <details class="quote-example">
-          <summary>{language==='en'?'Try the Bruni quote request':'Experimente o pedido de orçamento da Bruni'}</summary>
-          <fieldset><legend>{language==='en'?'Choose a service':'Escolha o serviço'}</legend>
-          {['Polimento','Higienização','Vitrificação'].map((service,index)=><label><input type="radio" name="demo-service" checked={index===0}/><span>{language==='en'?['Polishing','Interior cleaning','Paint protection'][index]:service}</span><em>{language==='en'?'Draft message':'Mensagem preparada'}<br/>Olá! Vim pelo site da Bruni e gostaria de um orçamento de {service.toLowerCase()} para meu carro.</em></label>)}</fieldset>
-        </details>
-        <nav class="work-samples" aria-label={language === 'en' ? 'Explore two websites' : 'Explore dois sites'}>
-          {[[1, 'Bruni', language === 'en' ? 'Explore the workshop' : 'Ver o site da oficina'], [2, 'Daniela Moraes', language === 'en' ? 'Explore the salon' : 'Ver o site do salão']].map(([index,name,action]) => {
-            const project = copy.portfolio[Number(index)];
-            return <a href={project.url} target="_blank" rel="noopener noreferrer"><img src={project.image} alt="" width="960" height="633"/><span><small>{name}</small><strong>{action} ↗</strong></span></a>;
-          })}
-        </nav>
-        <div class="studio-signoff">
-          {holiday && <HolidayLights scene="hero" />}
-          {holiday ? (
-            <p class="home-hero__availability">
-              <strong>{copy.holiday.availability}</strong>
-              <span>{copy.holiday.note}</span>
-            </p>
-          ) : (
-            <p class="home-hero__availability">{copy.quoteNote}</p>
-          )}
-        </div>
-      </div>
-    </section>
+    <StudioOpening language={language} />
 
     <!-- Projetos publicados -->
     <section class="portfolio section" id="portfolio" aria-labelledby="portfolio-title">
       <div class="container">
         <div class="portfolio__intro">
           <h2 class="title" id="portfolio-title">{copy.portfolioTitle}</h2>
-          <p>{copy.portfolioIntro}</p>
+
         </div>
         <ProjectShowcase language={language} />
         <a class="studio-study" href={azulLinks[language]}>
           <img src="/oficina-azul/gelidium-mobile.webp" width="600" height="700" loading="lazy" alt="" />
           <div><small>{language === 'en' ? 'Digital exhibition' : 'Exposição digital'}</small>
             <h3>Oficina Azul</h3>
-            <p>{language === 'en' ? 'Explore a botanical print on a digital light table.' : 'Revele uma prancha botânica na mesa de luz digital.'}</p></div>
+            <p>{language === 'en' ? 'Open A Paper Sea, a book of seaweed printed with light.' : 'Abra Mar de papel, um livro de algas impressas com luz.'}</p></div>
           <span aria-hidden="true">↗</span>
         </a>
         <div class="portfolio__next">

@@ -1,0 +1,72 @@
+---
+import type { Language } from '../data/language';
+
+interface Props { language: Language }
+const en = Astro.props.language === 'en';
+---
+<section class="opening" id="inicio" aria-labelledby="home-title">
+  <div class="relief" role="img" aria-label={en ? 'NexIU sculpted in silver and red' : 'NexIU em relevo prateado e vermelho'}>
+    <picture>
+      <source media="(max-width:700px)" srcset="/portfolio/nexiu-fundo-mobile.webp" />
+      <img src="/portfolio/nexiu-fundo.webp" width="1680" height="860" alt="" />
+    </picture>
+    <div class="piece">
+      <picture>
+        <source media="(max-width:700px)" srcset="/portfolio/nexiu-peca-mobile.webp" />
+        <img src="/portfolio/nexiu-peca.webp" width="1680" height="860" fetchpriority="high" alt="" />
+      </picture>
+      <div class="reflection"></div>
+    </div>
+  </div>
+  <div class="caption">
+    <h1 id="home-title">{en ? 'Web design & development' : 'Design e desenvolvimento web'}</h1>
+    <a href="#portfolio">{en ? 'Selected work' : 'Ver projetos'} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+<style>
+  .opening {background:#f3eeea;color:#211c20}
+  .relief {--piece:url('/portfolio/nexiu-peca.webp');position:relative;isolation:isolate;overflow:hidden;height:clamp(490px,80svh,930px);background:#d6b7aa}
+  .relief picture,.piece,.reflection {position:absolute;inset:0;display:block}
+  .relief img {width:100%;height:100%;display:block;object-fit:cover;object-position:50% 45%}
+  .reflection {opacity:0;pointer-events:none;mask:var(--piece) 50% 45%/cover no-repeat;background:radial-gradient(ellipse 24% 40% at var(--light-x,50%) var(--light-y,40%),#fff1cb9c,transparent);mix-blend-mode:screen}
+  .caption {display:flex;justify-content:space-between;align-items:center;padding:24px var(--pad);gap:20px}
+  h1 {font:560 clamp(23px,3.2vw,60px)/1.04 var(--font);letter-spacing:-.066em;margin:0}
+  .caption a {flex:none;padding:11px 17px;border:1px solid;border-radius:50px;font-size:15px;text-decoration:none}
+  .caption a:hover,.caption a:focus-visible {color:#fff;background:#231c20}
+  @media(prefers-reduced-motion:no-preference){
+    .piece {transform:translate3d(var(--lift-x,0px),var(--lift-y,0px),0);transition:transform .28s ease-out}
+    .relief[data-lit] .reflection {opacity:.65}
+  }
+  @media(max-width:700px){
+    .relief {height:auto;aspect-ratio:800/950;--piece:url('/portfolio/nexiu-peca-mobile.webp')}
+    .caption {padding-block:22px}.caption h1 {max-width:12ch;font-size:31px}.caption a{font-size:14px}
+  }
+</style>
+<script>
+  const relief = document.querySelector<HTMLElement>('.relief');
+  if (relief) {
+    const movement = matchMedia('(prefers-reduced-motion: no-preference)');
+    let x = 0, y = 0, frame = 0;
+    function paint() {
+      frame = 0;
+      if (!relief || !movement.matches) return;
+      const distance = Math.min(1, Math.max(0, -relief.getBoundingClientRect().top / relief.offsetHeight));
+      relief.style.setProperty('--lift-x', (x * 8) + 'px');
+      relief.style.setProperty('--lift-y', (y * 5 - distance * 24) + 'px');
+      relief.style.setProperty('--light-x', (50 + 50 * x) + '%');
+      relief.style.setProperty('--light-y', (50 + 50 * y) + '%');
+    }
+    function schedule() { if (movement.matches && !frame) frame = requestAnimationFrame(paint); }
+    relief.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch' || !movement.matches) return;
+      const bounds = relief.getBoundingClientRect();
+      x = 2 * (event.clientX - bounds.left) / bounds.width - 1;
+      y = 2 * (event.clientY - bounds.top) / bounds.height - 1;
+      relief.toggleAttribute('data-lit', true);
+      schedule();
+    });
+    relief.addEventListener('pointerleave', () => { x = y = 0; relief.removeAttribute('data-lit'); schedule(); });
+    window.addEventListener('scroll', schedule, {passive:true});
+    movement.addEventListener('change', schedule);
+  }
+</script>
