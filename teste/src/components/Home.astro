@@ -93,7 +93,6 @@ const year = new Date().getFullYear();
     <!-- Hero -->
     <section class:list={['home-hero', { 'home-hero--holiday': holiday }]} id="inicio" aria-labelledby="home-title">
       <div class="container">
-        <p class="studio-location"><i aria-hidden="true"></i>{copy.location}</p>
         <div class="studio-opening">
           <h1 class="home-hero__title" id="home-title"><span>{copy.hero[0]}{' '}</span><span>{copy.hero[1]}</span></h1>
           <div class="studio-intro">
@@ -104,6 +103,12 @@ const year = new Date().getFullYear();
             </div>
           </div>
         </div>
+        <nav class="work-samples" aria-label={language === 'en' ? 'Explore two websites' : 'Explore dois sites'}>
+          {[[1, 'Bruni', language === 'en' ? 'Explore the workshop' : 'Ver o site da oficina'], [2, 'Daniela Moraes', language === 'en' ? 'Explore the salon' : 'Ver o site do salão']].map(([index,name,action]) => {
+            const project = copy.portfolio[Number(index)];
+            return <a href={project.url} target="_blank" rel="noopener noreferrer"><img src={project.image} alt="" width="960" height="633"/><span><small>{name}</small><strong>{action} ↗</strong></span></a>;
+          })}
+        </nav>
         <div class="studio-signoff">
           {holiday && <HolidayLights scene="hero" />}
           {holiday ? (
@@ -128,7 +133,7 @@ const year = new Date().getFullYear();
         <ProjectShowcase language={language} />
         <a class="studio-study" href={azulLinks[language]}>
           <img src="/oficina-azul/gelidium-mobile.webp" width="600" height="700" loading="lazy" alt="" />
-          <div><small>{language === 'en' ? 'Independent design study' : 'Estudo autoral · ateliê fictício'}</small>
+          <div><small>{language === 'en' ? 'Digital exhibition' : 'Exposição digital'}</small>
             <h3>Oficina Azul</h3>
             <p>{language === 'en' ? 'Explore a botanical print on a digital light table.' : 'Revele uma prancha botânica na mesa de luz digital.'}</p></div>
           <span aria-hidden="true">↗</span>

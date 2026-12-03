@@ -64,3 +64,34 @@
  .azul-foot { gap:8px 16px; } .azul-foot p { flex-basis:100%; }
 }
 @media(prefers-reduced-motion:reduce) { .azul-action:hover span { transform:none; } }
+.exposure { --open:0; --ink:1; position:relative; background:#071d32; color:#f4edd6; }
+.exposure-stage { height:clamp(560px,85svh,900px); position:sticky; top:0; isolation:isolate; overflow:hidden; background:radial-gradient(ellipse at 64% 45%,#214866,#081e33 72%); }
+.exposure.assembled { padding-bottom:58svh; }
+.print-bed { position:absolute; height:90%; aspect-ratio: .84; left:59%; top:50%; transform:translate(-50%,-50%) rotate(calc(-4deg + var(--open)*9deg)); }
+.print-paper,.registration,.glass-edge,.frond { position:absolute; inset:0; width:100%; height:100%; }
+.print-paper { background:#204e76 url('/oficina-azul/gelidium-mobile.webp') center/100% 100%; opacity:calc(1 - var(--open)*.86); border:8px solid #bdc3af; box-shadow:10px 20px 48px #0006; transform:translate(calc(var(--open)*8%),calc(var(--open)*-4%)); }
+.registration { border:1px solid #9bbab185; transform:translate(calc(var(--open)*-9%),calc(var(--open)*4%)) rotate(calc(var(--open)*-8deg)); background:repeating-linear-gradient(0deg,transparent 0 29px,#8caaab15 30px); }
+.frond { object-fit:fill; pointer-events:none; opacity:calc(var(--open)*.85); }
+.upper { transform:translate(calc(var(--open)*10%),calc(var(--open)*-12%)) rotate(calc(var(--open)*12deg)) scale(calc(1 + var(--open)*.36)); }
+.lower { transform:translate(calc(var(--open)*-14%),calc(var(--open)*11%)) rotate(calc(var(--open)*-16deg)) scale(calc(1 + var(--open)*.44)); }
+.glass-edge { border:1px solid #dce8d287; transform:translate(calc(var(--open)*19%),calc(var(--open)*1%)) rotate(calc(var(--open)*8deg)); }
+.specimen-caption { position:absolute; left:var(--inset); bottom:8%; text-shadow:0 2px 16px #061725; }
+.specimen-caption h1 { font:400 clamp(5rem,9vw,10rem)/.8 var(--serif); letter-spacing:-.045em; }
+.specimen-caption p { margin:18px 0 24px; font:normal .85rem ui-monospace,monospace; }.specimen-caption p span { color:#cbd898; }
+.specimen-caption a { display:inline-block; padding:11px 16px; color:#152d38; background:#e5edaa; text-shadow:none; font-weight:680; }
+.exposure-track { position:absolute; bottom:0; width:100%; height:3px; background:#547185; }.exposure-track i { display:block;height:100%;background:#e7edb0; transform-origin:left; transform:scaleX(var(--ink)); }
+@media(max-width:700px) { .print-bed { left:64%;top:36%;height:59%; } .exposure-stage { height:80svh; min-height:490px; } .specimen-caption { bottom:5%; } .specimen-caption h1 { font-size:clamp(4.1rem,16vw,6rem); } }
+@media(prefers-reduced-motion:reduce) { .exposure.assembled {padding-bottom:0} .exposure-stage {position:relative} }
+@media(prefers-reduced-motion:no-preference) {
+  .azul-plate:not([hidden]) .plate-frame { animation:print-settle .55s cubic-bezier(.2,.7,.2,1) both; transform-origin:45% 80%; }
+  @keyframes print-settle { from {transform:translateY(12px) rotate(-2deg);opacity:.72} }
+}
+@media(prefers-reduced-motion:no-preference) {
+ .exposure.assembled {padding-bottom:0;height:calc(clamp(560px,85svh,900px) + 58svh)}
+ .print-paper {opacity:calc(1 - var(--open)*.74)}
+ .print-bed::after {content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(106deg,transparent 38%,#e2f3ce4d 49%,transparent 59%);clip-path:inset(0);transform:translateX(calc((var(--ink) - .5)*190%));opacity:calc(1 - var(--open)*var(--open) - var(--ink)*var(--ink))}
+}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference) { .exposure.assembled {height:calc(max(490px,80svh) + 58svh)} }
+@media(max-width:700px) {.specimen-caption {background:linear-gradient(90deg,#091f34e8,transparent);padding-right:20px}}
+
+.plate-frame {touch-action:pan-y;cursor:ew-resize}.plate-frame img {pointer-events:none;user-select:none}

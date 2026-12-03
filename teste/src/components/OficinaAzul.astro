@@ -9,8 +9,8 @@ import '../styles/oficina-azul.css';
 interface Props { language: Language }
 const { language } = Astro.props;
 const en = language === 'en';
-const title = en ? 'Oficina Azul — a cyanotype light table | NexIU design study' : 'Oficina Azul — mesa de luz de cianotipia | Estudo da NexIU';
-const description = en ? 'Explore three cyanotypes by Anna Atkins on a digital light table. An interactive design study by NexIU using The Met’s Open Access collection.' : 'Explore três cianótipos de Anna Atkins em uma mesa de luz digital. Um estudo interativo da NexIU com obras do acervo aberto do Metropolitan Museum of Art.';
+const title = en ? 'Oficina Azul — a cyanotype light table | NexIU' : 'Oficina Azul — mesa de luz de cianotipia | NexIU';
+const description = en ? 'Explore three cyanotypes by Anna Atkins on a digital light table. An interactive exhibition by NexIU using The Met’s Open Access collection.' : 'Explore três cianótipos de Anna Atkins em uma mesa de luz digital. Uma exposição interativa da NexIU com obras do acervo aberto do Metropolitan Museum of Art.';
 const plates = [
   { key:'gelidium', name:'Gelidium rostratum', id:291526, alt:en ? 'Pale branching fronds cover the blue sheet in two large sprays.' : 'Dois conjuntos de ramos claros e muito ramificados ocupam o papel azul.' },
   { key:'chorda', name:'Chorda filum', id:291518, alt:en ? 'Long, fine threads curve up from the foot of a deep blue sheet.' : 'Fios compridos e finos saem da base e desenham curvas no azul profundo.' },
@@ -18,7 +18,7 @@ const plates = [
 ];
 const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(en ? 'Hi Gabriel! I explored Oficina Azul and would like to discuss a website.' : 'Oi, Gabriel! Vi a Oficina Azul e queria conversar sobre um site.')}`;
 ---
-<Layout language={language} languageLinks={azulLinks} title={title} description={description} previewImage={`/oficina-azul/card-${en ? 'en' : 'pt'}.jpg`} previewAlt={en ? 'Oficina Azul exhibition with an enlarged botanical cyanotype.' : 'Exposição Oficina Azul com um cianótipo botânico ampliado.'}>
+<Layout language={language} languageLinks={azulLinks} title={title} description={description} previewImage={`/oficina-azul/card-${en ? 'en' : 'pt'}-montagem.jpg`} previewAlt={en ? 'Oficina Azul exhibition with an enlarged botanical cyanotype.' : 'Exposição Oficina Azul com um cianótipo botânico ampliado.'}>
   <a class="skip-link" href="#conteudo">{en ? 'Skip to content' : 'Pular para o conteúdo'}</a>
   <div class="azul">
     <header class="azul-head">
@@ -27,18 +27,25 @@ const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(en ? 'Hi 
       <LanguageSwitch language={language} links={azulLinks}/>
     </header>
     <main id="conteudo">
-      <section class="azul-cover">
-        <picture><source media="(max-width:600px)" srcset="/oficina-azul/gelidium-mobile.webp"/><img class="cover-botany" src="/oficina-azul/gelidium-detail.webp" width="1300" height="1500" alt="" fetchpriority="high"/></picture>
-        <div class="cover-type">
-          <p class="azul-mono">{en ? 'A fictional studio by NexIU' : 'Ateliê fictício da NexIU'}</p>
-          <h1>{en ? 'A herbarium' : 'Herbário'}<br/><em>{en ? 'of light.' : 'de luz.'}</em></h1>
-          <p class="cover-lead">{en ? 'Three imprints of British seaweed. Explore the shapes Anna Atkins recorded on light-sensitive paper.' : 'Três impressões de algas britânicas. Explore as formas que Anna Atkins registrou em papel sensível à luz.'}</p>
-          <a class="azul-action" href="#mesa">{en ? 'Open the light table' : 'Abrir a mesa de luz'} <span aria-hidden="true">↓</span></a>
+      <section class="exposure" aria-labelledby="specimen-title">
+        <div class="exposure-stage">
+          <div class="print-bed" aria-hidden="true">
+            <div class="registration"></div>
+            <div class="print-paper"></div>
+            <img class="frond upper" src="/oficina-azul/ramo-0.webp" alt="" />
+            <img class="frond lower" src="/oficina-azul/ramo-1.webp" alt="" />
+            <div class="glass-edge"></div>
+          </div>
+          <div class="specimen-caption">
+            <h1 id="specimen-title"><i>Gelidium<br/>rostratum</i></h1>
+            <p>Anna Atkins <span>·</span> c. 1853</p>
+            <a href="#mesa">{en ? 'Handle the three prints' : 'Manusear as três pranchas'} ↘</a>
+          </div>
+          <div class="exposure-track" aria-hidden="true"><i></i></div>
         </div>
-        <p class="cover-credit"><i>Gelidium rostratum</i> · Anna Atkins, c. 1853</p>
       </section>
       <section class="azul-desk" id="mesa" aria-labelledby="desk-title">
-        <div class="desk-head"><h2 id="desk-title">{en ? 'The light table' : 'Mesa de luz'}</h2><p>{en ? 'Choose a plate and move the light across the page.' : 'Escolha uma prancha e passe a luz pelo papel.'}</p></div>
+        <div class="desk-head"><h2 id="desk-title">{en ? 'The light table' : 'Mesa de luz'}</h2><p>{en ? 'Choose a print and slide your finger across the paper.' : 'Escolha uma prancha e deslize o dedo sobre o papel.'}</p></div>
         <div class="desk-layout">
           <div class="desk-view">
             {plates.map((p,i)=><figure class="azul-plate" id={`plate-${p.key}`} hidden={i!==0}>
@@ -66,9 +73,29 @@ const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(en ? 'Hi 
       <section class="azul-origins" id="origem"><h2>{en ? 'The originals' : 'Os originais'}</h2><div><p>{en ? 'In the nineteenth century, Anna Atkins placed seaweed directly onto sensitized paper. Light recorded the silhouette of each specimen. These three works belong to The Metropolitan Museum of Art and are available through its Open Access collection.' : 'No século XIX, Anna Atkins colocava as algas diretamente sobre papel sensibilizado. A luz registrava a silhueta de cada exemplar. Estas três obras pertencem ao Metropolitan Museum of Art e estão disponíveis em domínio público no acervo Open Access.'}</p>
       <ul>{plates.map(p=><li><a href={`https://www.metmuseum.org/art/collection/search/${p.id}`}>{p.name} ↗</a></li>)}</ul></div></section>
     </main>
-    <footer class="azul-foot"><div><i class="azul-mark" aria-hidden="true"></i><strong>Oficina Azul</strong></div><p>{en ? 'An independent design study by NexIU.' : 'Um estudo de design da NexIU.'}</p><a href={homeLinks[language]+'#portfolio'}>← {en ? 'NexIU portfolio' : 'Portfólio da NexIU'}</a><a href={wa}>{en ? 'Talk to Gabriel' : 'Falar com o Gabriel'} ↗</a></footer>
+    <footer class="azul-foot"><div><i class="azul-mark" aria-hidden="true"></i><strong>Oficina Azul</strong></div><p>{en ? 'Digital exhibition by NexIU.' : 'Exposição digital por NexIU.'}</p><a href={homeLinks[language]+'#portfolio'}>← {en ? 'NexIU portfolio' : 'Portfólio da NexIU'}</a><a href={wa}>{en ? 'Talk to Gabriel' : 'Falar com o Gabriel'} ↗</a></footer>
   </div>
   <script>
+    const scene = document.querySelector<HTMLElement>('.exposure')!;
+    const stage = scene.querySelector<HTMLElement>('.exposure-stage')!;
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    let pending = false;
+    function compose() {
+      pending = false;
+      const bounds = scene.getBoundingClientRect();
+      const distance = Math.max(1, bounds.height - stage.offsetHeight);
+      const progress = preference.matches ? 1 : Math.min(1, Math.max(0, -bounds.top / distance));
+      scene.style.setProperty('--open', String(1-progress));
+      scene.style.setProperty('--ink', String(progress));
+    }
+    function schedule() {
+      if (!pending) { pending = true; requestAnimationFrame(compose); }
+    }
+    scene.classList.add('assembled');
+    addEventListener('scroll', schedule, { passive:true });
+    addEventListener('resize', schedule);
+    preference.addEventListener('change', schedule);
+    compose();
     const desk = document.querySelector<HTMLElement>('.azul-desk')!;
     const slider = desk.querySelector<HTMLInputElement>('#reveal')!;
     const output = desk.querySelector<HTMLOutputElement>('output')!;
@@ -77,6 +104,16 @@ const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(en ? 'Hi 
       desk.style.setProperty('--revealed', value);
       output.value = value;
     }
+    const viewer = desk.querySelector<HTMLElement>('.desk-view')!;
+    function revealAt(event: PointerEvent) {
+      const frame = (event.target as Element).closest<HTMLElement>('.plate-frame');
+      if (!frame || !(event.buttons & 1)) return;
+      const bounds = frame.getBoundingClientRect();
+      slider.value = String(Math.round(100 * (event.clientX - bounds.left) / bounds.width));
+      reveal();
+    }
+    viewer.addEventListener('pointerdown', revealAt);
+    viewer.addEventListener('pointermove', revealAt);
     function selectPlate() {
       const selected = desk.querySelector<HTMLInputElement>('input[name=plate]:checked')!;
       for (const plate of desk.querySelectorAll<HTMLElement>('figure')) {
