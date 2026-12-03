@@ -1,0 +1,58 @@
+---
+interface Plate { key: string; name: string; alt: string }
+interface Props { plates: Plate[]; en: boolean }
+const {plates,en}=Astro.props;
+---
+<section id="mesa" class="light-table" aria-labelledby="desk-title">
+  <div class="catalogue">
+    <h2 id="desk-title">{en?'Light':'Mesa'} <em>{en?'table':'de luz'}</em></h2>
+    <p>{en?'Slide the light across the print to bring out its blue.':'Deslize a luz sobre a prancha para revelar o azul.'}</p>
+    <fieldset class="choices" hidden>
+      <legend class="sr">{en?'Choose a print':'Escolher uma prancha'}</legend>
+      {plates.map((p,i)=><label>
+        <input name="plate" type="radio" value={p.key} checked={i===0} aria-controls={'plate-'+p.key}/>
+        <img src={'/oficina-azul/'+p.key+'-small.webp'} alt="" width="45" height="54" loading="lazy"/>
+        <span>{p.name}</span><i aria-hidden="true"></i>
+      </label>)}
+    </fieldset>
+    <noscript><a href="#origem">{en?'View the originals':'Ver os originais'}</a></noscript>
+  </div>
+  <div class="lamp">
+    {plates.map((p,i)=><figure class="print" id={'plate-'+p.key} hidden={i!==0}>
+      <img src={'/oficina-azul/'+p.key+'.webp'} width="1030" height="1261" loading="lazy" alt={p.alt}/>
+      <div class="comparison" hidden>
+        <div class="paper" style={`background-image:url('/oficina-azul/${p.key}.webp')`}></div>
+        <i class="beam" aria-hidden="true"><b>‹ ›</b></i>
+        <input type="range" min="0" max="100" value="62" aria-label={en?'Blue area of '+p.name:'Área azul de '+p.name}/>
+      </div>
+    </figure>)}
+  </div>
+</section>
+<style>
+.light-table{scroll-margin-top:0;background:#eee7d8;color:#223739;display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);padding:clamp(44px,6vw,95px) var(--inset);gap:clamp(35px,7vw,140px);align-items:center}.catalogue{min-width:0}h2{font:400 clamp(58px,6.8vw,110px)/.88 var(--serif);letter-spacing:-.045em;margin:0}h2 em{color:#516758;font-weight:400}.catalogue p{max-width:30ch;line-height:1.45;margin:20px 0 34px;font-size:17px}.choices{border:0;margin:0;padding:0}.choices label{position:relative;display:flex;align-items:center;gap:15px;cursor:pointer;padding:13px 8px;border-top:1px solid #979b8f}.choices label:last-child{border-bottom:1px solid #979b8f}.choices img{width:36px;height:44px;object-fit:cover;box-shadow:2px 3px 5px #29383436}.choices span{font:italic clamp(23px,2.45vw,40px)/1.05 var(--serif)}.choices label:has(:checked){background:#dedfcf}.choices i{flex:none;width:10px;height:10px;border-radius:50%;border:1px solid #65796b;margin-left:auto;margin-right:10px}.choices :checked~i{background:#203f3c;box-shadow:0 0 0 3px #dedfcf,0 0 0 4px #748a79}.sr,.choices input{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.choices label:has(:focus-visible){outline:3px solid #aa5633;outline-offset:-3px}
+.lamp{position:relative;display:grid;place-items:center;padding:clamp(22px,3vw,52px);border-radius:14px;background:radial-gradient(ellipse,#fffbe8 35%,#ece9d7 70%,#bbc0ac);border:6px solid #3e4946;box-shadow:inset 0 0 0 2px #929888,inset 0 0 22px #c8bfa5,0 3px 0 #192824,0 13px 30px #38473529}
+.print{--blue:62%;position:relative;margin:0;width:min(100%,clamp(260px,35vw,490px));box-shadow:1px 3px 8px #192e3e60}.print>img{display:block;width:100%;height:auto}.comparison,.paper{position:absolute;inset:0}.paper{background-position:center;background-size:100% 100%;filter:grayscale(1) sepia(.65) brightness(1.45);clip-path:inset(0 0 0 var(--blue))}.beam{position:absolute;top:0;bottom:0;left:var(--blue);width:2px;background:#fff5cf;box-shadow:0 0 10px #fffbc1}.beam b{display:grid;place-items:center;position:absolute;top:53%;left:0;transform:translate(-50%,-50%);border-radius:50%;background:#fff4d8;color:#183435;border:1px solid #3a463e;width:40px;height:40px;font:600 20px/1 Georgia;letter-spacing:.03em}
+.comparison input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.comparison:has(:focus-visible) .beam b{outline:3px solid #e57835;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.print:not([hidden]){animation:contact .46s ease-out}.choices img{transition:transform .3s}.choices label:hover img{transform:rotate(-5deg) scale(1.08)}@keyframes contact{from{transform:translateY(-8px) rotate(-1.5deg);filter:brightness(1.25)}}}
+@media(max-width:700px){.light-table{grid-template-columns:1fr;gap:20px;padding-block:40px}.catalogue p{margin:12px 0 16px}.choices label{padding:7px 10px;min-height:46px}.choices img{height:31px;width:25px}.choices span{font-size:25px}.lamp{padding:20px}.print{width:min(100%,365px)}}
+</style>
+<script>
+const table=document.querySelector<HTMLElement>('.light-table')!;
+const choices=table.querySelector<HTMLFieldSetElement>('fieldset')!;
+choices.hidden=false;
+const prints=Array.from(table.querySelectorAll<HTMLElement>('.print'));
+function selectPrint(){
+  const choice=choices.querySelector<HTMLInputElement>('input:checked')!;
+  prints.forEach(print=>{ print.hidden=print.id!=='plate-'+choice.value });
+}
+choices.addEventListener('change',selectPrint);
+for(const print of prints){
+  const comparison=print.querySelector<HTMLElement>('.comparison')!;
+  const range=comparison.querySelector<HTMLInputElement>('input')!;
+  const reveal=()=>{ print.style.setProperty('--blue',range.value+'%');range.setAttribute('aria-valuetext',range.value+'%') };
+  range.addEventListener('input',reveal);
+  comparison.hidden=false;
+  reveal();
+}
+selectPrint();
+</script>

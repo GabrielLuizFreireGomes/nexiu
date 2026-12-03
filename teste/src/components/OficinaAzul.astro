@@ -3,7 +3,9 @@ import '@fontsource/instrument-serif/latin-400.css';
 import '@fontsource/jost/latin-800.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import Layout from '../layouts/Layout.astro';
-import FoldedCover from './FoldedCover.astro';
+import OficinaMark from './OficinaMark.astro';
+import LightTable from './LightTable.astro';
+import OpticalCover from './OpticalCover.astro';
 import { azulLinks, homeLinks, type Language } from '../data/language';
 import { WHATSAPP_NUMBER } from '../data/site';
 import '../styles/oficina-azul.css';
@@ -19,38 +21,12 @@ const plates = [
 ];
 const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(en ? 'Hi Gabriel! I explored Oficina Azul and would like to discuss a website.' : 'Oi, Gabriel! Vi a Oficina Azul e queria conversar sobre um site.')}`;
 ---
-<Layout language={language} languageLinks={azulLinks} title={title} description={description} previewImage={`/oficina-azul/card-${en ? 'en' : 'pt'}-atlas.jpg`} previewAlt={en ? 'Oficina Azul exhibition with an enlarged botanical cyanotype.' : 'Exposição Oficina Azul com um cianótipo botânico ampliado.'}>
+<Layout language={language} languageLinks={azulLinks} title={title} description={description} previewImage={`/oficina-azul/card-${en ? 'en' : 'pt'}-lente.jpg`} previewAlt={en ? 'Oficina Azul exhibition with an enlarged botanical cyanotype.' : 'Exposição Oficina Azul com um cianótipo botânico ampliado.'}>
   <a class="skip-link" href="#conteudo">{en ? 'Skip to content' : 'Pular para o conteúdo'}</a>
   <div class="azul">
     <main id="conteudo">
-      <FoldedCover en={en} />
-      <section class="azul-desk" id="mesa" aria-labelledby="desk-title">
-        <div class="desk-head"><h2 id="desk-title">{en ? 'The light table' : 'Mesa de luz'}</h2><p>{en ? 'Choose a print and slide your finger across the paper.' : 'Escolha uma prancha e deslize o dedo sobre o papel.'}</p></div>
-        <div class="desk-layout">
-          <div class="desk-view">
-            {plates.map((p,i)=><figure class="azul-plate" id={`plate-${p.key}`} hidden={i!==0}>
-              <div class="plate-frame">
-                <img class="plate-paper" src={`/oficina-azul/${p.key}.webp`} width="1030" height="1262" alt="" loading="lazy" aria-hidden="true"/>
-                <img class="plate-blue" src={`/oficina-azul/${p.key}.webp`} width="1030" height="1262" alt={p.alt} loading="lazy"/>
-                <i class="plate-rule" aria-hidden="true"></i>
-              </div>
-              <figcaption><i>{p.name}</i><span>Anna Atkins · c. 1853</span></figcaption>
-            </figure>)}
-          </div>
-          <div class="desk-tools">
-            <fieldset class="desk-controls" hidden>
-              <legend>{en ? 'Select a plate' : 'Selecione a prancha'}</legend>
-              {plates.map((p,i)=><label class="specimen"><input type="radio" name="plate" value={p.key} checked={i===0} aria-controls={`plate-${p.key}`}/><img src={`/oficina-azul/${p.key}-small.webp`} width="45" height="54" alt="" loading="lazy"/><span>{p.name}</span><b aria-hidden="true">↗</b></label>)}
-            </fieldset>
-            <div class="reveal-tools" hidden><label for="reveal">{en ? 'Print revealed' : 'Área revelada'}</label><output for="reveal">72%</output>
-              <input type="range" id="reveal" min="0" max="100" value="72"/>
-              <p>{en ? 'A digital comparison between a paper-toned rendering and the original blue print.' : 'Compare uma interpretação em tom de papel com o azul da reprodução original.'}</p>
-            </div>
-            <noscript><p>{en ? 'Explore the three original prints below.' : 'Veja abaixo as três pranchas no acervo original.'}</p></noscript>
-          </div>
-        </div>
-      </section>
-      <a class="atlas-return" href="#colecao">↑ {en ? 'Return to the cover' : 'Voltar à capa'}</a>
+      <OpticalCover en={en} />
+      <LightTable {plates} {en} />
       <section class="exposure" aria-labelledby="specimen-title">
         <div class="exposure-stage">
           <div class="print-bed" aria-hidden="true">
@@ -72,7 +48,7 @@ const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(en ? 'Hi 
       <section class="azul-origins" id="origem"><h2>{en ? 'The originals' : 'Os originais'}</h2><div><p>{en ? 'In the nineteenth century, Anna Atkins placed seaweed directly onto sensitized paper. Light recorded the silhouette of each specimen. These three works belong to The Metropolitan Museum of Art and are available through its Open Access collection.' : 'No século XIX, Anna Atkins colocava as algas diretamente sobre papel sensibilizado. A luz registrava a silhueta de cada exemplar. Estas três obras pertencem ao Metropolitan Museum of Art e estão disponíveis em domínio público no acervo Open Access.'}</p>
       <ul>{plates.map(p=><li><a href={`https://www.metmuseum.org/art/collection/search/${p.id}`}>{p.name} ↗</a></li>)}</ul></div></section>
     </main>
-    <footer class="azul-foot"><div><i class="azul-mark" aria-hidden="true"></i><strong>Oficina Azul</strong></div><p>{en ? 'Digital exhibition by NexIU.' : 'Exposição digital por NexIU.'}</p><a href={homeLinks[language]+'#portfolio'}>← {en ? 'NexIU portfolio' : 'Portfólio da NexIU'}</a><a href={wa}>{en ? 'Talk to Gabriel' : 'Falar com o Gabriel'} ↗</a></footer>
+    <footer class="azul-foot"><OficinaMark/><p>{en ? 'Digital exhibition by NexIU.' : 'Exposição digital por NexIU.'}</p><a href={homeLinks[language]+'#portfolio'}>← {en ? 'NexIU portfolio' : 'Portfólio da NexIU'}</a><a href={wa}>{en ? 'Talk to Gabriel' : 'Falar com o Gabriel'} ↗</a></footer>
   </div>
   <script>
     const scene = document.querySelector<HTMLElement>('.exposure')!;
@@ -171,34 +147,5 @@ const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(en ? 'Hi 
       preference.addEventListener('change',resume);
       document.addEventListener('visibilitychange',resume);
     }).catch(() => { /* Keep the photographic layers when decoding fails. */ });
-    const desk = document.querySelector<HTMLElement>('.azul-desk')!;
-    const slider = desk.querySelector<HTMLInputElement>('#reveal')!;
-    const output = desk.querySelector<HTMLOutputElement>('output')!;
-    function reveal() {
-      const value = slider.value + '%';
-      desk.style.setProperty('--revealed', value);
-      output.value = value;
-    }
-    const viewer = desk.querySelector<HTMLElement>('.desk-view')!;
-    function revealAt(event: PointerEvent) {
-      const frame = (event.target as Element).closest<HTMLElement>('.plate-frame');
-      if (!frame || !(event.buttons & 1)) return;
-      const bounds = frame.getBoundingClientRect();
-      slider.value = String(Math.round(100 * (event.clientX - bounds.left) / bounds.width));
-      reveal();
-    }
-    viewer.addEventListener('pointerdown', revealAt);
-    viewer.addEventListener('pointermove', revealAt);
-    function selectPlate() {
-      const selected = desk.querySelector<HTMLInputElement>('input[name=plate]:checked')!;
-      for (const plate of desk.querySelectorAll<HTMLElement>('figure')) {
-        plate.hidden = plate.id !== 'plate-' + selected.value;
-      }
-    }
-    for (const control of desk.querySelectorAll<HTMLElement>('.desk-controls,.reveal-tools')) control.hidden = false;
-    desk.querySelector('fieldset')!.addEventListener('change', selectPlate);
-    slider.addEventListener('input', reveal);
-    selectPlate();
-    reveal();
   </script>
 </Layout>
